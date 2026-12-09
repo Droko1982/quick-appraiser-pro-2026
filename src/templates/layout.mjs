@@ -1,7 +1,7 @@
 import { html, raw, jsonForScript } from './html.mjs';
 import { icon } from './icons.mjs';
 
-const NAV = ['features', 'faq', 'contact'];
+const NAV = ['features', 'pricing', 'faq', 'contact'];
 
 export function langSwitch(ctx, extraClass = '') {
   const { t, other } = ctx;
@@ -72,6 +72,7 @@ function footer(ctx) {
         <h2 class="footer-title">${t.footer.colPlatform}</h2>
         <ul>
           <li><a href="${ctx.href('features')}">${t.footer.features}</a></li>
+          <li><a href="${ctx.href('pricing')}">${t.footer.pricing}</a></li>
           <li><a href="${ctx.href('faq')}">${t.footer.faq}</a></li>
           <li><a href="${ctx.href('requestAccess')}">${t.footer.requestAccess}</a></li>
           <li><a href="${cfg.signInUrl}">${t.footer.signIn}</a></li>

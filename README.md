@@ -17,6 +17,7 @@ sends the request form to it.
 |---|---|---|
 | Home | `/en/` | `/fr/` |
 | Features | `/en/features/` | `/fr/fonctionnalites/` |
+| Pricing | `/en/pricing/` | `/fr/tarifs/` |
 | Request access | `/en/request-access/` | `/fr/demande-acces/` |
 | FAQ | `/en/faq/` | `/fr/faq/` |
 | Contact | `/en/contact/` | `/fr/contact/` |
@@ -64,10 +65,31 @@ Other things you may want to change:
 - **Page addresses**: `slugs` in each file (`fonctionnalites`, `demande-acces`…).
 - **Titles and descriptions for search engines**: `meta.pages`.
 - **FAQ**: `faq.items`. **Features**: `features.groups`.
+- **Pricing**: `pricing`. The figures are written as they are shown
+  (`CAD 2,990`, `2 990 $`), once per plan and period.
 - **Province names**: `form.provinces`. The codes (AB, BC…) are what the
   platform receives and must not change.
 
 After editing, run the build and check again.
+
+The site is in English and French only: copy, comments, file names, alt text
+and metadata.
+
+### Pricing and the day payments open
+
+The monthly / yearly switch on the Pricing page is two radio buttons and CSS,
+with no JavaScript.
+
+Three sentences exist once, under `pricing`, and are shown in more than one
+place: `pricing.demo` (the Pricing page and the FAQ) and
+`pricing.paymentsNotice` (next to the plans and in the FAQ answer "Can I pay
+by card now?"). A FAQ item with `"ref"` instead of `"a"` takes its answer
+from there.
+
+On launch day, set `pricing.paymentsNotice` to `""` in both translation
+files: the notice next to the plans and its FAQ question disappear. It is the
+only key allowed to be empty. "(at launch)" in the Features copy
+(`features.groups`, Billing, Card payments) is separate.
 
 ## Settings and keys
 
@@ -226,8 +248,8 @@ On every page of `dist/`: `lang="en"`/`lang="fr"`, a title and description,
 canonical and hreflang links, the language switch, Open Graph image, labels on
 every field, alt text and size on every image, no inline scripts, styles or
 event handlers (they would break the security policy), no broken internal
-links, and none of the copy the brief rules out (the `FORBIDDEN` list: prices,
-placeholder text, "made with" mentions, data-residency claims, certifications,
+links, no payment card field, and none of the copy the brief rules out (the
+`FORBIDDEN` list: "Buy" or "Subscribe" buttons, placeholder text, "made with" mentions, data-residency claims, certifications,
 testimonials and the other words listed there).
 
 ## Files

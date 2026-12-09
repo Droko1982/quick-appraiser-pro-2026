@@ -57,7 +57,7 @@
         menu.open = false;
       });
     });
-    window.matchMedia('(min-width: 1040px)').addEventListener('change', function (mq) {
+    window.matchMedia('(min-width: 1160px)').addEventListener('change', function (mq) {
       if (mq.matches) menu.open = false;
     });
   }

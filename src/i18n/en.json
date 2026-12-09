@@ -8,6 +8,7 @@
   "slugs": {
     "home": "",
     "features": "features",
+    "pricing": "pricing",
     "requestAccess": "request-access",
     "faq": "faq",
     "contact": "contact",
@@ -25,7 +26,11 @@
       },
       "features": {
         "title": "Features · QuickAppraiser",
-        "description": "Orders and clients, scheduling and inspection, the AIC0124 report, quality review and signing, billing with provincial tax, team security and a lender API."
+        "description": "Orders and clients, scheduling and inspection, the AIC0124 report, rule checks and signing, billing with provincial tax, team security and a lender API."
+      },
+      "pricing": {
+        "title": "Pricing · QuickAppraiser",
+        "description": "Two plans, Solo and Team, billed by the month or by the year in Canadian dollars. Both include every feature. Try QuickAppraiser free for 72 hours."
       },
       "requestAccess": {
         "title": "Request access · QuickAppraiser",
@@ -67,6 +72,7 @@
 
   "nav": {
     "features": "Features",
+    "pricing": "Pricing",
     "faq": "FAQ",
     "contact": "Contact",
     "signIn": "Sign in",
@@ -82,6 +88,7 @@
     "contact": "Contact",
     "signIn": "Sign in",
     "features": "Features",
+    "pricing": "Pricing",
     "faq": "FAQ",
     "requestAccess": "Request access",
     "langLabel": "Language"
@@ -95,7 +102,7 @@
     "steps": [
       { "title": "Order received", "detail": "From your website" },
       { "title": "Inspection", "detail": "Thu 10:00 · 32 photos" },
-      { "title": "AIC0124", "detail": "Filled in from 6 documents" },
+      { "title": "AIC0124", "detail": "Filled in from the file" },
       { "title": "Sign and invoice", "detail": "HST 13%" }
     ],
     "phoneStatus": "Offline",
@@ -120,7 +127,7 @@
       {
         "icon": "pen",
         "title": "Less time writing the report",
-        "body": "The AIC0124 is filled in from the documents already in the file. You start from a draft instead of a blank form, and spend your time on the opinion."
+        "body": "The AIC0124 is filled in from the file. You start from a draft instead of a blank form, and spend your time on the opinion."
       },
       {
         "icon": "folder",
@@ -152,12 +159,12 @@
         "body": "Book the appointment, see it on the map and in Google Calendar. Inspect on the phone, with or without signal."
       },
       {
-        "title": "The report is filled in from your documents",
-        "body": "The AIC0124 is prepared from the file’s documents. The appraiser reviews it and writes the opinion."
+        "title": "The report is filled in from the file",
+        "body": "The report is filled in from the file: the order and the inspection, and in Ontario also from GeoWarehouse and the MLS listings of the property and its comparables. The appraiser reviews it and writes the opinion."
       },
       {
-        "title": "Review, sign, deliver and get paid",
-        "body": "Quality review, signing with a verification certificate, then the invoice with the right tax and card payment."
+        "title": "Check, sign, deliver and get paid",
+        "body": "A check against the rules, signing with a verification certificate, then the invoice with the right tax and card payment."
       }
     ],
 
@@ -206,9 +213,9 @@
         "id": "report",
         "icon": "doc",
         "title": "The report",
-        "intro": "The form is prepared from your documents. The opinion stays the appraiser’s.",
+        "intro": "The form is prepared from the file. The opinion stays the appraiser’s.",
         "items": [
-          { "title": "The AIC0124 form", "body": "The official AIC0124 form is filled in from the documents in the file." },
+          { "title": "The AIC0124 form", "body": "The report is filled in from the file: the order and the inspection, and in Ontario also from GeoWarehouse and the MLS listings of the property and its comparables." },
           { "title": "The appraiser’s opinion", "body": "The appraiser reviews it and writes their opinion. Adjustments, valuation and narrative remain the appraiser’s own work, and the appraiser signs it." },
           { "title": "English and French", "body": "Produce reports in English or in French." },
           { "title": "Your cover letter", "body": "Each firm uses its own cover letter." }
@@ -220,8 +227,8 @@
         "title": "Quality and signing",
         "intro": "Catch what is missing before anything is signed.",
         "items": [
-          { "title": "Quality review", "body": "Reports go through a quality review before they are signed." },
-          { "title": "Rules that flag gaps", "body": "Rules point out what is missing before the report goes out." },
+          { "title": "Checked against the rules", "body": "Every report is checked against the rules before it can be signed." },
+          { "title": "Review by a second person", "body": "Firms can also require a review by a second person." },
           { "title": "Independence declaration", "body": "The appraiser completes an independence declaration before signing." },
           { "title": "Signing with a certificate", "body": "Reports are signed with a verification certificate." }
         ]
@@ -233,7 +240,7 @@
         "intro": "Invoice correctly and get paid without chasing.",
         "items": [
           { "title": "Provincial tax", "body": "Invoices carry the tax of the property’s province (HST, GST or QST)." },
-          { "title": "Card payments", "body": "Clients pay by card through Stripe." },
+          { "title": "Card payments", "body": "Clients pay by card through Stripe (at launch)." },
           { "title": "Automatic reminders", "body": "Reminders follow up on unpaid invoices for you." },
           { "title": "Refunds", "body": "Issue a refund when one is needed." },
           { "title": "Appraiser commissions", "body": "Keep track of your appraisers’ commissions." },
@@ -268,6 +275,56 @@
     "ctaButton": "Request access"
   },
 
+  "pricing": {
+    "eyebrow": "Pricing",
+    "title": "Two plans, every feature",
+    "lead": "Choose by the size of your team. Both plans include everything QuickAppraiser does.",
+    "billingLabel": "Billing period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "yearlyNote": "Yearly: about two months free",
+    "perMonth": "/ month",
+    "perYear": "/ year",
+    "plans": [
+      {
+        "id": "solo",
+        "name": "Solo",
+        "audience": "For one appraiser",
+        "monthly": "CAD 99",
+        "yearly": "CAD 990",
+        "included": "Includes 1 person",
+        "extraLabel": "Each extra person:",
+        "extraMonthly": "CAD 69",
+        "extraYearly": "CAD 690"
+      },
+      {
+        "id": "team",
+        "name": "Team",
+        "audience": "For a firm",
+        "monthly": "CAD 299",
+        "yearly": "CAD 2,990",
+        "included": "Includes 4 people",
+        "extraLabel": "Each extra person:",
+        "extraMonthly": "CAD 39",
+        "extraYearly": "CAD 390"
+      }
+    ],
+    "allFeatures": "Every feature is in both plans. Only the price and the people included change.",
+    "allFeaturesLink": "See all features",
+    "taxNote": "Prices in Canadian dollars, plus applicable taxes.",
+    "paymentsNotice": "Online card payment opens at launch. No transactions can be made yet: once your access is approved, we will contact you to arrange payment.",
+    "demoTitle": "Free 72-hour demo",
+    "demo": "Try QuickAppraiser free for 72 hours. The demo starts the first time someone from your firm signs in. Everything works in the demo, but nothing in it is official: reports cannot be signed or delivered, and show DEMO on every page. One demo per firm. When it ends, pay to keep going: what you did in the demo can be kept.",
+    "ctaTitle": "Ready to try it with your firm?",
+    "ctaBody": "Request access and we will contact you within 1 to 5 business days.",
+    "ctaButton": "Request access",
+    "homeEyebrow": "Pricing",
+    "homeTitle": "Two plans, every feature",
+    "homeBody": "Solo for one appraiser, Team for a firm. Try it free for 72 hours.",
+    "homeFrom": "from",
+    "homeLink": "See pricing"
+  },
+
   "request": {
     "eyebrow": "Request access",
     "title": "Request access for your firm",
@@ -300,11 +357,11 @@
     "items": [
       {
         "q": "Which provinces does it cover?",
-        "a": "QuickAppraiser is made for residential appraisal firms across Canada, in every province and territory. Invoices carry the tax of the property’s province or territory, and reports can be written in English or French."
+        "a": "Any firm in Canada can use QuickAppraiser to complete the AIC0124. Reading GeoWarehouse and MLS documents automatically works for Ontario today. Invoices carry the tax of the property’s province or territory, and reports can be written in English or French."
       },
       {
         "q": "Which form does it use?",
-        "a": "The AIC0124, the official form. It is filled in from the documents in the file. The appraiser then reviews it, writes the opinion and signs it."
+        "a": "The AIC0124, the official form. The report is filled in from the file: the order and the inspection, and in Ontario also from GeoWarehouse and the MLS listings of the property and its comparables. The appraiser then reviews it, writes the opinion and signs it."
       },
       {
         "q": "Does it work on a phone and without signal?",
@@ -321,8 +378,25 @@
       {
         "q": "How long does onboarding take?",
         "a": "It depends on the size of your team and on whether you are bringing files from another platform. Once you send a request, we contact you within 1 to 5 business days to plan it with you."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "There are two plans, Solo for one appraiser and Team for a firm, billed by the month or by the year. The figures are on the {pricing}."
+      },
+      {
+        "q": "Is there a free trial?",
+        "ref": "demo"
+      },
+      {
+        "q": "Can I pay by card now?",
+        "ref": "paymentsNotice"
+      },
+      {
+        "q": "Can I add people later?",
+        "a": "Yes. You can add people at any time. Each extra person is billed at the extra-person price of your plan."
       }
     ],
+    "pricingLink": "Pricing page",
     "moreTitle": "Another question?",
     "moreBody": "Write to us at"
   },

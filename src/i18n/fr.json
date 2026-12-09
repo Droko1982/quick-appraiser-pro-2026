@@ -8,6 +8,7 @@
   "slugs": {
     "home": "",
     "features": "fonctionnalites",
+    "pricing": "tarifs",
     "requestAccess": "demande-acces",
     "faq": "faq",
     "contact": "contact",
@@ -25,7 +26,11 @@
       },
       "features": {
         "title": "Fonctionnalités · QuickAppraiser",
-        "description": "Mandats et clients, planification et inspection, rapport AIC0124, révision de la qualité et signature, facturation avec la taxe provinciale, sécurité et API pour les prêteurs."
+        "description": "Mandats et clients, planification et inspection, rapport AIC0124, vérification selon les règles et signature, facturation avec la taxe provinciale, sécurité et API pour les prêteurs."
+      },
+      "pricing": {
+        "title": "Tarifs · QuickAppraiser",
+        "description": "Deux forfaits, Solo et Équipe, facturés au mois ou à l’année en dollars canadiens. Les deux comprennent toutes les fonctionnalités. Essayez QuickAppraiser gratuitement pendant 72 heures."
       },
       "requestAccess": {
         "title": "Demander l’accès · QuickAppraiser",
@@ -67,6 +72,7 @@
 
   "nav": {
     "features": "Fonctionnalités",
+    "pricing": "Tarifs",
     "faq": "FAQ",
     "contact": "Nous joindre",
     "signIn": "Se connecter",
@@ -82,6 +88,7 @@
     "contact": "Nous joindre",
     "signIn": "Se connecter",
     "features": "Fonctionnalités",
+    "pricing": "Tarifs",
     "faq": "FAQ",
     "requestAccess": "Demander l’accès",
     "langLabel": "Langue"
@@ -95,7 +102,7 @@
     "steps": [
       { "title": "Mandat reçu", "detail": "Depuis votre site Web" },
       { "title": "Inspection", "detail": "jeu. 10 h · 32 photos" },
-      { "title": "AIC0124", "detail": "Rempli à partir de 6 documents" },
+      { "title": "AIC0124", "detail": "Rempli à partir du dossier" },
       { "title": "Signature et facture", "detail": "TVH 13 %" }
     ],
     "phoneStatus": "Hors ligne",
@@ -120,7 +127,7 @@
       {
         "icon": "pen",
         "title": "Moins de temps à rédiger le rapport",
-        "body": "Le formulaire AIC0124 est rempli à partir des documents déjà au dossier. Vous partez d’une ébauche plutôt que d’un formulaire vide, et vous consacrez votre temps à l’opinion."
+        "body": "Le formulaire AIC0124 est rempli à partir du dossier. Vous partez d’une ébauche plutôt que d’un formulaire vide, et vous consacrez votre temps à l’opinion."
       },
       {
         "icon": "folder",
@@ -152,12 +159,12 @@
         "body": "Fixez le rendez-vous, voyez-le sur la carte et dans Google Agenda. Inspectez sur le téléphone, avec ou sans réseau."
       },
       {
-        "title": "Le rapport se remplit à partir de vos documents",
-        "body": "Le formulaire AIC0124 est préparé à partir des documents du dossier. L’évaluateur le révise et rédige son opinion."
+        "title": "Le rapport se remplit à partir du dossier",
+        "body": "Le rapport est rempli à partir du dossier : la commande et l’inspection, et en Ontario aussi à partir de GeoWarehouse et des fiches MLS de la propriété et des comparables. L’évaluateur le révise et rédige son opinion."
       },
       {
-        "title": "Réviser, signer, livrer et être payé",
-        "body": "Révision de la qualité, signature avec certificat de vérification, puis facture avec la bonne taxe et paiement par carte."
+        "title": "Vérifier, signer, livrer et être payé",
+        "body": "Vérification selon les règles, signature avec certificat de vérification, puis facture avec la bonne taxe et paiement par carte."
       }
     ],
 
@@ -206,9 +213,9 @@
         "id": "rapport",
         "icon": "doc",
         "title": "Le rapport",
-        "intro": "Le formulaire est préparé à partir de vos documents. L’opinion reste celle de l’évaluateur.",
+        "intro": "Le formulaire est préparé à partir du dossier. L’opinion reste celle de l’évaluateur.",
         "items": [
-          { "title": "Le formulaire AIC0124", "body": "Le formulaire officiel AIC0124 est rempli à partir des documents du dossier." },
+          { "title": "Le formulaire AIC0124", "body": "Le rapport est rempli à partir du dossier : la commande et l’inspection, et en Ontario aussi à partir de GeoWarehouse et des fiches MLS de la propriété et des comparables." },
           { "title": "L’opinion de l’évaluateur", "body": "L’évaluateur le révise et rédige son opinion. Les ajustements, la valeur et la narration demeurent son propre travail, et c’est l’évaluateur qui signe." },
           { "title": "Français et anglais", "body": "Produisez vos rapports en français ou en anglais." },
           { "title": "Votre lettre d’accompagnement", "body": "Chaque firme utilise sa propre lettre d’accompagnement." }
@@ -220,8 +227,8 @@
         "title": "Qualité et signature",
         "intro": "Repérez ce qui manque avant toute signature.",
         "items": [
-          { "title": "Révision de la qualité", "body": "Les rapports passent par une révision de la qualité avant d’être signés." },
-          { "title": "Règles de contrôle", "body": "Des règles signalent ce qui manque avant que le rapport parte." },
+          { "title": "Vérification selon les règles", "body": "Chaque rapport est vérifié selon les règles avant de pouvoir être signé." },
+          { "title": "Révision par une deuxième personne", "body": "Les cabinets peuvent aussi exiger une révision par une deuxième personne." },
           { "title": "Déclaration d’indépendance", "body": "L’évaluateur remplit une déclaration d’indépendance avant de signer." },
           { "title": "Signature avec certificat", "body": "Les rapports sont signés avec un certificat de vérification." }
         ]
@@ -233,7 +240,7 @@
         "intro": "Facturez correctement et soyez payé sans courir après vos clients.",
         "items": [
           { "title": "Taxe de la province", "body": "Les factures appliquent la taxe de la province de la propriété (TVH, TPS ou TVQ)." },
-          { "title": "Paiement par carte", "body": "Vos clients paient par carte avec Stripe." },
+          { "title": "Paiement par carte", "body": "Vos clients paient par carte avec Stripe (au lancement)." },
           { "title": "Rappels automatiques", "body": "Des rappels relancent les factures impayées à votre place." },
           { "title": "Remboursements", "body": "Émettez un remboursement au besoin." },
           { "title": "Commissions des évaluateurs", "body": "Faites le suivi des commissions de vos évaluateurs." },
@@ -268,6 +275,56 @@
     "ctaButton": "Demander l’accès"
   },
 
+  "pricing": {
+    "eyebrow": "Tarifs",
+    "title": "Deux forfaits, toutes les fonctionnalités",
+    "lead": "Choisissez selon la taille de votre équipe. Les deux forfaits comprennent tout ce que fait QuickAppraiser.",
+    "billingLabel": "Période de facturation",
+    "monthly": "Mensuel",
+    "yearly": "Annuel",
+    "yearlyNote": "Annuel : environ deux mois gratuits",
+    "perMonth": "/ mois",
+    "perYear": "/ an",
+    "plans": [
+      {
+        "id": "solo",
+        "name": "Solo",
+        "audience": "Pour un évaluateur",
+        "monthly": "99\u00a0$",
+        "yearly": "990\u00a0$",
+        "included": "Comprend 1 personne",
+        "extraLabel": "Chaque personne supplémentaire :",
+        "extraMonthly": "69\u00a0$",
+        "extraYearly": "690\u00a0$"
+      },
+      {
+        "id": "equipe",
+        "name": "Équipe",
+        "audience": "Pour une firme",
+        "monthly": "299\u00a0$",
+        "yearly": "2\u00a0990\u00a0$",
+        "included": "Comprend 4 personnes",
+        "extraLabel": "Chaque personne supplémentaire :",
+        "extraMonthly": "39\u00a0$",
+        "extraYearly": "390\u00a0$"
+      }
+    ],
+    "allFeatures": "Toutes les fonctionnalités sont dans les deux forfaits. Seuls le prix et le nombre de personnes comprises changent.",
+    "allFeaturesLink": "Voir toutes les fonctionnalités",
+    "taxNote": "Prix en dollars canadiens, taxes applicables en sus.",
+    "paymentsNotice": "Le paiement en ligne par carte ouvrira au lancement. Aucune transaction n’est encore possible : une fois votre accès approuvé, nous communiquerons avec vous pour convenir du paiement.",
+    "demoTitle": "Démo gratuite de 72 heures",
+    "demo": "Essayez QuickAppraiser gratuitement pendant 72 heures. La démo commence la première fois qu’une personne de votre cabinet se connecte. Tout fonctionne pendant la démo, mais rien n’y est officiel : les rapports ne peuvent être ni signés ni livrés, et portent la mention DEMO sur chaque page. Une démo par cabinet. À la fin, payez pour continuer : ce que vous avez fait pendant la démo peut être conservé.",
+    "ctaTitle": "Prêt à l’essayer avec votre firme?",
+    "ctaBody": "Demandez l’accès et nous communiquerons avec vous d’ici 1 à 5 jours ouvrables.",
+    "ctaButton": "Demander l’accès",
+    "homeEyebrow": "Tarifs",
+    "homeTitle": "Deux forfaits, toutes les fonctionnalités",
+    "homeBody": "Solo pour un évaluateur, Équipe pour une firme. Essayez gratuitement pendant 72 heures.",
+    "homeFrom": "à partir de",
+    "homeLink": "Voir les tarifs"
+  },
+
   "request": {
     "eyebrow": "Demander l’accès",
     "title": "Demandez l’accès pour votre firme",
@@ -300,11 +357,11 @@
     "items": [
       {
         "q": "Quelles provinces sont couvertes?",
-        "a": "QuickAppraiser est conçu pour les firmes d’évaluation résidentielle de partout au Canada, dans toutes les provinces et tous les territoires. Les factures appliquent la taxe de la province ou du territoire de la propriété, et les rapports peuvent être rédigés en français ou en anglais."
+        "a": "Tout cabinet au Canada peut utiliser QuickAppraiser pour remplir le formulaire AIC0124. La lecture automatique des documents GeoWarehouse et MLS fonctionne aujourd’hui en Ontario. Les factures appliquent la taxe de la province ou du territoire de la propriété, et les rapports peuvent être rédigés en français ou en anglais."
       },
       {
         "q": "Quel formulaire est utilisé?",
-        "a": "Le formulaire officiel AIC0124. Il est rempli à partir des documents du dossier. L’évaluateur le révise ensuite, rédige son opinion et le signe."
+        "a": "Le formulaire officiel AIC0124. Le rapport est rempli à partir du dossier : la commande et l’inspection, et en Ontario aussi à partir de GeoWarehouse et des fiches MLS de la propriété et des comparables. L’évaluateur le révise ensuite, rédige son opinion et le signe."
       },
       {
         "q": "Est-ce que ça fonctionne sur un téléphone, même sans réseau?",
@@ -321,8 +378,25 @@
       {
         "q": "Combien de temps prend la mise en route?",
         "a": "Cela dépend de la taille de votre équipe et de l’importation ou non de dossiers d’une autre plateforme. Après votre demande, nous communiquons avec vous d’ici 1 à 5 jours ouvrables pour la planifier avec vous."
+      },
+      {
+        "q": "Combien ça coûte?",
+        "a": "Il y a deux forfaits, Solo pour un évaluateur et Équipe pour une firme, facturés au mois ou à l’année. Les montants sont à la {pricing}."
+      },
+      {
+        "q": "Y a-t-il un essai gratuit?",
+        "ref": "demo"
+      },
+      {
+        "q": "Puis-je payer par carte dès maintenant?",
+        "ref": "paymentsNotice"
+      },
+      {
+        "q": "Puis-je ajouter des personnes plus tard?",
+        "a": "Oui. Vous pouvez ajouter des personnes en tout temps. Chaque personne supplémentaire est facturée au prix par personne supplémentaire de votre forfait."
       }
     ],
+    "pricingLink": "page Tarifs",
     "moreTitle": "Une autre question?",
     "moreBody": "Écrivez-nous à"
   },

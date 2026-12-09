@@ -19,8 +19,8 @@ const FORBIDDEN = [
   [/\bAI\b/, 'the word "AI"'],
   [/\bIA\b/, 'the word "IA"'],
   [/lorem|ipsum/i, 'placeholder text'],
-  [/\$\s?\d|\d\s?\$/, 'a price'],
-  [/\b(price|prices|pricing|per month|per user|free trial|prix|tarif|tarifs|tarification|essai gratuit)\b/i, 'pricing words'],
+  [/\b(buy|buy now|subscribe|checkout|add to cart|acheter|achetez|s’abonner|abonnez-vous|panier)\b/i, 'a purchase button'],
+  [/\b(card number|numéro de carte|cvv|cvc)\b/i, 'a card field'],
   [/\b(made|built|powered|designed) (with|by)\b/i, 'a "made with" mention'],
   [/\b(stored|hosted|kept) in canada\b|(hébergé|stocké|conservé)e?s? au canada/i, 'a data residency claim'],
   [/\b(SOC ?2|ISO ?27001|ISO ?9001|testimonial|témoignage|award|prix d’excellence)\b/i, 'a certification or testimonial'],
@@ -120,6 +120,13 @@ for (const file of htmlFiles) {
   for (const m of text.matchAll(/<img\b[^>]*>/gi)) {
     if (attr(m[0], 'alt') === null) report(file, 'image without alt');
     if (!attr(m[0], 'width') || !attr(m[0], 'height')) report(file, 'image without width/height');
+  }
+
+  // The site takes no payment: no card field anywhere.
+  for (const m of text.matchAll(/<(input|select|textarea)\b[^>]*>/gi)) {
+    if (/^cc-/.test(attr(m[0], 'autocomplete') || '') || /card|cvv|cvc/i.test(attr(m[0], 'name') || '')) {
+      report(file, `payment card field (${attr(m[0], 'name')})`);
+    }
   }
 
   // Every form control has a label.

@@ -90,8 +90,10 @@ function shape(value, at, out) {
     for (const key of Object.keys(value).sort()) shape(value[key], at ? `${at}.${key}` : key, out);
   } else {
     out.push(at);
-    // An empty string is a forgotten translation, except the home page slug.
-    if (typeof value === 'string' && !value.trim() && at !== 'slugs.home') out.push(`${at} (empty)`);
+    // An empty string is a forgotten translation, except the home page slug
+    // and the notice that payments are not open yet, emptied at launch.
+    const mayBeEmpty = at === 'slugs.home' || at === 'pricing.paymentsNotice';
+    if (typeof value === 'string' && !value.trim() && !mayBeEmpty) out.push(`${at} (empty)`);
   }
   return out;
 }
@@ -204,6 +206,7 @@ async function copyStatic() {
 const PAGES = [
   { key: 'home', render: pages.home },
   { key: 'features', render: pages.features },
+  { key: 'pricing', render: pages.pricing },
   { key: 'requestAccess', render: pages.requestAccess, form: true },
   { key: 'faq', render: pages.faq },
   { key: 'contact', render: pages.contact, form: true },

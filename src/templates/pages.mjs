@@ -1,4 +1,4 @@
-import { html, raw } from './html.mjs';
+import { html, raw, fill } from './html.mjs';
 import { icon } from './icons.mjs';
 import { heroMock } from './mock.mjs';
 import { requestForm } from './form.mjs';
@@ -45,6 +45,7 @@ function mailLink(ctx) {
 export function home(ctx) {
   const { t } = ctx;
   const h = t.home;
+  const p = t.pricing;
   const groups = t.features.groups;
   return html`<section class="hero">
   <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -121,6 +122,28 @@ export function home(ctx) {
       </li>`
       )}
     </ul>
+  </div>
+</section>
+
+<section class="section pricing-teaser" aria-labelledby="pricing-teaser-title">
+  <div class="container">
+    <div class="teaser-panel">
+      <div class="teaser-copy">
+        ${eyebrow(p.homeEyebrow)}
+        <h2 id="pricing-teaser-title">${p.homeTitle}</h2>
+        <p>${p.homeBody}</p>
+        <a class="text-link" href="${ctx.href('pricing')}">${p.homeLink}${icon('arrow', 'icon')}</a>
+      </div>
+      <ul class="teaser-plans">
+        ${p.plans.map(
+          (plan) => html`<li class="teaser-plan">
+          <span class="teaser-name">${plan.name}</span>
+          <span class="teaser-audience">${plan.audience}</span>
+          <span class="teaser-price"><span class="teaser-from">${p.homeFrom}</span> <b>${plan.monthly}</b> ${p.perMonth}</span>
+        </li>`
+        )}
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -232,14 +255,20 @@ export function contact(ctx) {
 export function faq(ctx) {
   const { t } = ctx;
   const q = t.faq;
+  const pricingLink = html`<a href="${ctx.href('pricing')}">${q.pricingLink}</a>`;
+  // An item with "ref" takes its answer from the pricing copy, so each of
+  // those sentences exists once. An empty one (see the README) drops the item.
+  const items = q.items
+    .map((item) => ({ q: item.q, answer: item.ref ? t.pricing[item.ref] : item.a }))
+    .filter((item) => item.answer);
   return html`${pageHero(ctx, { eyebrow: q.eyebrow, title: q.title, lead: q.lead, narrow: true })}
 <section class="section section-tight">
   <div class="container container-narrow">
     <div class="faq-list">
-      ${q.items.map(
+      ${items.map(
         (item, i) => html`<details class="faq-item"${i === 0 ? raw(' open') : ''}>
         <summary><span>${item.q}</span>${icon('chevron', 'icon faq-chevron')}</summary>
-        <div class="faq-answer"><p>${item.a}</p></div>
+        <div class="faq-answer"><p>${fill(item.answer, { pricing: pricingLink })}</p></div>
       </details>`
       )}
     </div>
@@ -250,6 +279,66 @@ export function faq(ctx) {
     </div>
   </div>
 </section>`;
+}
+
+/* ------------------------------------------------------------- Pricing */
+
+// The monthly / yearly switch is two radio buttons and CSS (:has), so it
+// works without JavaScript and within the Content-Security-Policy.
+function price(amount, per, period) {
+  return html`<span class="price price-${period}"><span class="price-amount">${amount}</span> <span class="price-per">${per}</span></span>`;
+}
+
+export function pricing(ctx) {
+  const { t } = ctx;
+  const p = t.pricing;
+  return html`${pageHero(ctx, { eyebrow: p.eyebrow, title: p.title, lead: p.lead })}
+<section class="section section-tight">
+  <div class="container pricing">
+    <fieldset class="billing">
+      <legend class="sr-only">${p.billingLabel}</legend>
+      <div class="billing-switch">
+        <input class="billing-input" type="radio" name="billing" id="billing-monthly" value="monthly" checked>
+        <label for="billing-monthly">${p.monthly}</label>
+        <input class="billing-input" type="radio" name="billing" id="billing-yearly" value="yearly">
+        <label for="billing-yearly">${p.yearly}</label>
+      </div>
+      <p class="billing-note">${p.yearlyNote}</p>
+    </fieldset>
+
+    <ul class="plan-grid">
+      ${p.plans.map(
+        (plan) => html`<li class="plan-card" id="${plan.id}">
+        <h2 class="plan-name">${plan.name}</h2>
+        <p class="plan-audience">${plan.audience}</p>
+        <p class="plan-price">${price(plan.monthly, p.perMonth, 'monthly')}${price(plan.yearly, p.perYear, 'yearly')}</p>
+        <ul class="plan-points">
+          <li>${icon('tick', 'icon')}<span>${plan.included}</span></li>
+          <li>${icon('tick', 'icon')}<span>${plan.extraLabel} ${price(plan.extraMonthly, p.perMonth, 'monthly')}${price(plan.extraYearly, p.perYear, 'yearly')}</span></li>
+        </ul>
+        <a class="btn btn-primary btn-block" href="${ctx.href('requestAccess')}">${p.ctaButton}${icon('arrow', 'icon btn-icon')}</a>
+      </li>`
+      )}
+    </ul>
+
+    <p class="pricing-tax">${p.taxNote}</p>
+    ${p.paymentsNotice ? html`<p class="pricing-notice">${p.paymentsNotice}</p>` : ''}
+
+    <div class="pricing-extra">
+      <div class="pricing-block">
+        <h2>${t.features.eyebrow}</h2>
+        <p>${p.allFeatures}</p>
+        <a class="text-link" href="${ctx.href('features')}">${p.allFeaturesLink}${icon('arrow', 'icon')}</a>
+      </div>
+      <div class="pricing-block" id="demo">
+        <h2>${p.demoTitle}</h2>
+        <p>${p.demo}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+${ctaBand(ctx, { title: p.ctaTitle, body: p.ctaBody, button: p.ctaButton })}`;
 }
 
 /* --------------------------------------------------------------- Legal */

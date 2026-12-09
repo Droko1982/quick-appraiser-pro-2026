@@ -228,7 +228,7 @@
         "intro": "Repérez ce qui manque avant toute signature.",
         "items": [
           { "title": "Vérification selon les règles", "body": "Chaque rapport est vérifié selon les règles avant de pouvoir être signé." },
-          { "title": "Révision par une deuxième personne", "body": "Les cabinets peuvent aussi exiger une révision par une deuxième personne." },
+          { "title": "Révision par une deuxième personne", "body": "Les firmes peuvent aussi exiger une révision par une deuxième personne." },
           { "title": "Déclaration d’indépendance", "body": "L’évaluateur remplit une déclaration d’indépendance avant de signer." },
           { "title": "Signature avec certificat", "body": "Les rapports sont signés avec un certificat de vérification." }
         ]
@@ -314,7 +314,7 @@
     "taxNote": "Prix en dollars canadiens, taxes applicables en sus.",
     "paymentsNotice": "Le paiement en ligne par carte ouvrira au lancement. Aucune transaction n’est encore possible : une fois votre accès approuvé, nous communiquerons avec vous pour convenir du paiement.",
     "demoTitle": "Démo gratuite de 72 heures",
-    "demo": "Essayez QuickAppraiser gratuitement pendant 72 heures. La démo commence la première fois qu’une personne de votre cabinet se connecte. Tout fonctionne pendant la démo, mais rien n’y est officiel : les rapports ne peuvent être ni signés ni livrés, et portent la mention DEMO sur chaque page. Une démo par cabinet. À la fin, payez pour continuer : ce que vous avez fait pendant la démo peut être conservé.",
+    "demo": "Essayez QuickAppraiser gratuitement pendant 72 heures. La démo commence la première fois qu’une personne de votre firme se connecte. Tout fonctionne pendant la démo, mais rien n’y est officiel : les rapports ne peuvent être ni signés ni livrés, et portent la mention DEMO sur chaque page. Une démo par firme. À la fin, payez pour continuer : ce que vous avez fait pendant la démo peut être conservé.",
     "ctaTitle": "Prêt à l’essayer avec votre firme?",
     "ctaBody": "Demandez l’accès et nous communiquerons avec vous d’ici 1 à 5 jours ouvrables.",
     "ctaButton": "Demander l’accès",
@@ -357,7 +357,7 @@
     "items": [
       {
         "q": "Quelles provinces sont couvertes?",
-        "a": "Tout cabinet au Canada peut utiliser QuickAppraiser pour remplir le formulaire AIC0124. La lecture automatique des documents GeoWarehouse et MLS fonctionne aujourd’hui en Ontario. Les factures appliquent la taxe de la province ou du territoire de la propriété, et les rapports peuvent être rédigés en français ou en anglais."
+        "a": "Toute firme au Canada peut utiliser QuickAppraiser pour remplir le formulaire AIC0124. La lecture automatique des documents GeoWarehouse et MLS fonctionne aujourd’hui en Ontario. Les factures appliquent la taxe de la province ou du territoire de la propriété, et les rapports peuvent être rédigés en français ou en anglais."
       },
       {
         "q": "Quel formulaire est utilisé?",

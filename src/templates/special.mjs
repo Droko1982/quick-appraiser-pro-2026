@@ -67,7 +67,6 @@ export function notFoundPage(ctx) {
 ${headCommon(ctx)}
 <title>${en.notFound.title} · ${fr.notFound.title} · QuickAppraiser</title>
 <meta name="description" content="${en.meta.pages.notFound.description}">
-<meta name="robots" content="noindex">
 ${headAssets(ctx)}
 </head>
 <body>

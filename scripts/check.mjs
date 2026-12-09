@@ -97,6 +97,7 @@ for (const file of htmlFiles) {
   if (!/<meta name="description" content="[^"]{20,}">/.test(text)) report(file, 'missing meta description');
   if (/<meta name="generator"/i.test(text)) report(file, 'generator meta tag');
   if (/<!--/.test(text)) report(file, 'HTML comment left in the output');
+  if (/<meta name="robots"[^>]*noindex/i.test(text)) report(file, 'noindex: search engines may index every page');
   if (/\sstyle="/i.test(text)) report(file, 'inline style attribute (blocked by the CSP)');
   if (/\son[a-z]+="/i.test(text)) report(file, 'inline event handler (blocked by the CSP)');
 
@@ -157,7 +158,9 @@ for (const file of htmlFiles) {
     }
   }
 
-  // Copy rules.
+  // Copy rules. The Terms and the Privacy Policy are the platform's own
+  // text, published word for word, so the rules do not apply to them.
+  if (/class="container container-narrow legal"/.test(text)) continue;
   const copy = visibleText(text) + ' ' + [...text.matchAll(/\s(?:content|alt|aria-label|title)="([^"]*)"/g)].map((m) => m[1]).join(' ');
   for (const [re, what] of FORBIDDEN) {
     const hit = copy.match(re);

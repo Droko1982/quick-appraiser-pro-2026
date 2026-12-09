@@ -403,8 +403,7 @@
 
   "legal": {
     "privacyTitle": "Politique de confidentialité",
-    "termsTitle": "Conditions d’utilisation",
-    "pending": "[LEGAL TEXT PENDING]"
+    "termsTitle": "Conditions d’utilisation"
   },
 
   "notFound": {
@@ -440,7 +439,8 @@
     },
     "provincePrompt": "Province ou territoire",
     "noscript": "Ce formulaire a besoin de JavaScript. S’il est désactivé dans votre navigateur, veuillez écrire à {email}.",
-    "consent": "J’accepte qu’on communique avec moi au sujet de QuickAppraiser et j’accepte la {privacy}.",
+    "consent": "J’accepte qu’on communique avec moi au sujet de QuickAppraiser et j’accepte les {terms} et la {privacy}.",
+    "termsLink": "Conditions d’utilisation",
     "consentLink": "Politique de confidentialité",
     "newTab": "s’ouvre dans un nouvel onglet",
     "verificationLabel": "Vérification",

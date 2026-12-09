@@ -343,13 +343,15 @@ ${ctaBand(ctx, { title: p.ctaTitle, body: p.ctaBody, button: p.ctaButton })}`;
 
 /* --------------------------------------------------------------- Legal */
 
+// The Terms and the Privacy Policy are the platform's own text, word for
+// word: the files in src/legal/ go into the page as they are.
 export function legal(ctx, which) {
   const { t } = ctx;
   const title = which === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
   return html`${pageHero(ctx, { title, narrow: true })}
 <section class="section section-tight">
-  <div class="container container-narrow">
-    <p class="legal-pending">${t.legal.pending}</p>
+  <div class="container container-narrow legal">
+${raw(ctx.legalText[which][ctx.lang])}
   </div>
 </section>`;
 }

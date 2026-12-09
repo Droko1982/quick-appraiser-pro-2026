@@ -75,6 +75,12 @@
     });
   });
 
+  // Legal pages: a wide table scrolls sideways inside its own box; make that
+  // box reachable from the keyboard.
+  doc.querySelectorAll('.legal .table-responsive').forEach(function (box) {
+    box.setAttribute('tabindex', '0');
+  });
+
   // Features page: highlight the group being read.
   var jumpLinks = doc.querySelectorAll('.feature-jump a');
   if (jumpLinks.length && 'IntersectionObserver' in window) {

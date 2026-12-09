@@ -2148,16 +2148,142 @@ a:hover {
 
 /* ------------------------------------------------------------------ Legal */
 
-.legal-pending {
+/* The Terms and the Privacy Policy come from the platform as HTML with its
+   own class names (text-muted, table-responsive…): styled here, not edited. */
+
+.legal {
+  color: var(--text);
+  overflow-wrap: break-word;
+}
+
+.legal > * + *,
+.legal li > * + * {
+  margin-top: 1rem;
+}
+
+.legal h2 {
+  margin-top: 3rem;
+  font-size: clamp(1.375rem, 3vw, 1.625rem);
+  line-height: 1.25;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.legal h3 {
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.legal ul,
+.legal ol {
+  padding-left: 1.4rem;
+}
+
+.legal li + li {
+  margin-top: 0.45rem;
+}
+
+.legal a {
+  overflow-wrap: anywhere;
+}
+
+.legal nav {
   padding: 1.25rem 1.5rem;
   background: var(--bg-alt);
-  border: 1px dashed var(--line-strong);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.legal nav h2,
+.legal .h5 {
+  margin-top: 0;
+  font-size: 1.0625rem;
+}
+
+.legal nav li + li {
+  margin-top: 0.3rem;
+}
+
+.legal .table-responsive {
+  overflow-x: auto;
+  border: 1px solid var(--line);
   border-radius: 12px;
-  color: var(--text-2);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+}
+
+.legal .table-responsive:focus-visible {
+  outline-offset: 2px;
+}
+
+.legal table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.legal th,
+.legal td {
+  padding: 0.7rem 0.85rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal th {
+  background: var(--bg-alt);
+  color: var(--heading);
+  font-weight: 650;
+}
+
+.legal tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.legal .text-muted {
+  color: var(--muted);
+}
+
+.legal .small {
+  font-size: 0.9375rem;
+}
+
+.legal .fw-semibold {
+  color: var(--heading);
+  font-weight: 650;
+}
+
+.legal .list-unstyled {
+  padding-left: 0;
+  list-style: none;
+}
+
+.legal .ps-3 {
+  margin-top: 0.4rem;
+  padding-left: 1.1rem;
+}
+
+.legal .mb-0 {
+  margin-bottom: 0;
+}
+
+.legal .mb-1 + * {
+  margin-top: 0.25rem;
+}
+
+.legal .mb-4 + * {
+  margin-top: 1.75rem;
+}
+
+.legal .mt-2 {
+  margin-top: 0.6rem;
+}
+
+.legal h2.mt-5 {
+  margin-top: 4rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
 }
 
 /* ----------------------------------------------------------------- Footer */

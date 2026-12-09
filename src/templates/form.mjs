@@ -30,6 +30,8 @@ export function requestForm(ctx, { headingLevel = 2 } = {}) {
   const h = `h${headingLevel}`;
   const privacyLink = html`<a href="${ctx.href('privacy')}" target="_blank" rel="noopener">${f.consentLink}<span class="sr-only"> (${f.newTab})</span></a>`;
 
+  const termsLink = html`<a href="${ctx.href('terms')}" target="_blank" rel="noopener">${f.termsLink}<span class="sr-only"> (${f.newTab})</span></a>`;
+
   const messages = {
     labels: f.labels,
     errors: f.errors,
@@ -88,7 +90,7 @@ export function requestForm(ctx, { headingLevel = 2 } = {}) {
     <div class="field field-check" data-field="consent">
       <div class="check">
         <input id="f-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
-        <label for="f-consent">${fill(f.consent, { privacy: privacyLink })}</label>
+        <label for="f-consent">${fill(f.consent, { terms: termsLink, privacy: privacyLink })}</label>
       </div>
       <p class="field-error" id="e-consent" data-error-for="consent"></p>
     </div>

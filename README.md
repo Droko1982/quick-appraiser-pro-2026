@@ -56,7 +56,7 @@ A few strings contain a token in braces that the site fills in. Keep the token:
 
 | Token | Where | Replaced by |
 |---|---|---|
-| `{privacy}` | `form.consent` | the link to the Privacy page (its text is `form.consentLink`) |
+| `{terms}` `{privacy}` | `form.consent` | the links to the Terms and Privacy pages (their text is `form.termsLink` and `form.consentLink`) |
 | `{email}` | `form.server.unavailable`, `form.noscript` | the contact email, as a link |
 | `{count}` `{max}` | `form.charCount` | the message length counter |
 
@@ -102,7 +102,7 @@ only key allowed to be empty. "(at launch)" in the Features copy
 | `appUrl` | The platform. "Sign in" goes to `appUrl` + `signInPath`, the form posts to `appUrl` + `intakePath`. |
 | `contactEmail` | Shown on the Contact page and in error messages. |
 | `turnstileSiteKey` | The Turnstile **site** key (public). |
-| `termsVersion` | Sent with each request as `terms_version`. Change it when the Privacy text changes. |
+| `termsVersion` | Sent with each request as `terms_version`: the version of the Terms and Privacy text on the site (`1.0`). |
 
 The build also reads these environment variables, which win over the file.
 This is the easiest way to set them on Cloudflare Pages:
@@ -113,6 +113,7 @@ This is the easiest way to set them on Cloudflare Pages:
 | `BASE_PATH` | `/` |
 | `TURNSTILE_SITE_KEY` | `0x4AAAAAAA…` |
 | `APP_URL` | `https://app.quickappraiser.ca` (when the platform gets its own domain) |
+| `REDIRECT_HOSTS` | `www.quickappraisercanada.com,quickappraiser.pages.dev`: other host names of the site, sent with a 301 to the same page on `SITE_URL` (Cloudflare Pages only) |
 
 The Content-Security-Policy is generated from `appUrl`, so a new platform
 address is allowed automatically.
@@ -127,18 +128,24 @@ Replace it with the real key before launch (see below).
 
 The site itself is on Cloudflare Pages since 20 November 2026:
 
-- Address: `https://quickappraiser.pages.dev` (project `quickappraiser`)
+- Project `quickappraiser`, first address `https://quickappraiser.pages.dev`.
+- Main address: `https://quickappraisercanada.com`, a custom domain of the
+  project. `www.quickappraisercanada.com` and `quickappraiser.pages.dev` go
+  to the same page on it with a 301 (`REDIRECT_HOSTS`, see above).
 - Turnstile widget "QuickAppraiser website", site key
-  `0x4AAAAAAGKmTyskjkA4kMYR`, for the hostname `quickappraiser.pages.dev`.
-  Its secret key is in the Cloudflare dashboard under **Turnstile**.
-- It was uploaded from a computer, so a push to `main` does not publish it.
+  `0x4AAAAAAGKmTyskjkA4kMYR`, for the three host names above. Its secret
+  key is in the Cloudflare dashboard under **Turnstile**.
+- It is uploaded from a computer, so a push to `main` does not publish it.
   To publish again, in PowerShell:
 
 ```powershell
-$env:SITE_URL='https://quickappraiser.pages.dev'; $env:BASE_PATH='/'; $env:TURNSTILE_SITE_KEY='0x4AAAAAAGKmTyskjkA4kMYR'
+$env:SITE_URL='https://quickappraisercanada.com'; $env:BASE_PATH='/'; $env:TURNSTILE_SITE_KEY='0x4AAAAAAGKmTyskjkA4kMYR'
+$env:REDIRECT_HOSTS='www.quickappraisercanada.com,quickappraiser.pages.dev'
 node scripts/build.mjs; node scripts/check.mjs
-npx wrangler pages deploy dist --project-name quickappraiser --branch main
+npx wrangler pages deploy dist --project-name quickappraiser --branch main --no-bundle
 ```
+
+`--no-bundle` uploads `dist/_worker.js` (the redirects) as it is.
 
 ## Cloudflare Turnstile
 
@@ -237,10 +244,15 @@ Replace a file with one of the same name and size, then build.
 
 ## Privacy and Terms
 
-Both pages say `[LEGAL TEXT PENDING]` and ask search engines not to index them
-(`noindex: true` in `scripts/build.mjs`). When the legal text exists, put it in
-`src/templates/pages.mjs` (`legal`) and the translation files, remove
-`noindex`, and change `termsVersion`.
+The Terms and the Privacy Policy are the platform's own text, published word
+for word. Each is one HTML fragment per language in `src/legal/`:
+`terms.en.html`, `terms.fr.html`, `privacy.en.html`, `privacy.fr.html`.
+
+To publish a new version, replace the file and build. Do not edit the wording
+here: it has to match what the platform shows. If the version changes, change
+`termsVersion` in `site.config.json` too. The fragments use the platform's
+class names (`table-responsive`, `text-muted`…); they are styled under
+`.legal` in `site.css`, and wide tables scroll sideways on a phone.
 
 ## What `check.mjs` verifies
 

@@ -1,0 +1,199 @@
+<p class="text-muted mb-1">Version 1.0 &middot; En vigueur le 1 décembre 2026</p>
+<p class="text-muted">[Dénomination sociale de l&#x27;exploitant, à compléter], [Adresse du siège, à compléter]</p>
+
+<nav aria-label="Table des matières" class="border rounded p-3 mb-4">
+  <p class="fw-semibold mb-2">Table des matières</p>
+  <ul class="list-unstyled mb-0">
+    <li><a href="#part-1">Partie 1 &mdash; Conditions d'utilisation pour les cabinets d'évaluation</a>
+      <ul class="list-unstyled ps-3 small">
+        <li><a href="#agreement">1. L'entente</a></li>
+        <li><a href="#accounts">2. Comptes et accès</a></li>
+        <li><a href="#service">3. Le Service</a></li>
+        <li><a href="#licences">4. Licences, démonstration gratuite et frais</a></li>
+        <li><a href="#professional-responsibility">5. La responsabilité professionnelle demeure celle de l'évaluateur</a></li>
+        <li><a href="#assistant">6. L'assistant et la dictée</a></li>
+        <li><a href="#firm-data">7. Les données du Cabinet</a></li>
+        <li><a href="#privacy">8. Protection des renseignements personnels</a></li>
+        <li><a href="#security">9. Sécurité et atteintes</a></li>
+        <li><a href="#user-rules">10. Règles applicables aux Utilisateurs</a></li>
+        <li><a href="#lenders">11. Prêteurs</a></li>
+        <li><a href="#client-payments">12. Paiements des clients du Cabinet</a></li>
+        <li><a href="#intellectual-property">13. Propriété intellectuelle</a></li>
+        <li><a href="#availability">14. Disponibilité, soutien et modifications du Service</a></li>
+        <li><a href="#termination">15. Suspension et résiliation</a></li>
+        <li><a href="#liability">16. Garanties et responsabilité</a></li>
+        <li><a href="#indemnities">17. Indemnisation</a></li>
+        <li><a href="#changes">18. Modifications des présentes Conditions</a></li>
+        <li><a href="#general">19. Dispositions générales</a></li>
+      </ul>
+    </li>
+    <li class="mt-2"><a href="#part-2">Partie 2 &mdash; Addenda relatif à l'API des prêteurs</a></li>
+  </ul>
+</nav>
+
+<h2 id="part-1">Partie 1 &mdash; Conditions d'utilisation pour les cabinets d'évaluation</h2>
+
+<h3 id="agreement">1. L'entente</h3>
+<p>1.1 Les présentes Conditions constituent une entente entre <strong>[Dénomination sociale de l&#x27;exploitant, à compléter]</strong>, dont l'adresse est [Adresse du siège, à compléter] («&nbsp;nous&nbsp;», l'«&nbsp;Exploitant&nbsp;»), et le cabinet d'évaluation qui utilise QuickAppraiser (le «&nbsp;Cabinet&nbsp;»). QuickAppraiser est la «&nbsp;Plateforme&nbsp;».</p>
+<p>1.2 <strong>Qui accepte.</strong> Le Cabinet accepte les présentes Conditions lorsque son premier Administrateur les accepte en son nom; cette personne confirme qu'elle a le pouvoir de lier le Cabinet. Le cabinet qui présente une demande depuis notre site Web accepte la version qui y est affichée, et nous consignons cette version avec la demande. Chaque personne titulaire d'un compte (un «&nbsp;Utilisateur&nbsp;») les accepte avant sa première utilisation de la Plateforme, puis de nouveau à l'entrée en vigueur de chaque nouvelle version; nous consignons qui a accepté quelle version, et à quel moment.</p>
+<p>1.3 <strong>L'entente intégrale</strong> se compose des présentes Conditions, de la Politique de confidentialité, du forfait et du prix de la licence du Cabinet tels qu'ils figurent sur sa page de licence et ses factures et, lorsque le Cabinet donne accès à un prêteur, de la Partie 2. En cas de conflit, l'ordre suivant s'applique&nbsp;: une entente écrite signée par les deux parties qui modifie expressément les présentes Conditions; la Partie 2, pour l'accès des prêteurs; les présentes Conditions; la Politique de confidentialité; les factures.</p>
+<p>1.4 <strong>Pour les entreprises.</strong> La Plateforme est destinée aux cabinets d'évaluation qui agissent dans le cadre de leurs activités commerciales. Elle n'est pas offerte aux consommateurs.</p>
+
+<h3 id="accounts">2. Comptes et accès</h3>
+<p>2.1 Nous ouvrons le Cabinet sur la Plateforme, avec sa licence et son premier Administrateur, qui choisit lui-même son mot de passe au moyen d'un lien que nous lui envoyons. Les Administrateurs du Cabinet créent ensuite les comptes de ses évaluateurs, inspecteurs et employés, dans la limite du nombre de personnes que couvre sa licence (article 4).</p>
+<p>2.2 Le Cabinet décide qui détient un compte et avec quel rôle, retire l'accès d'une personne qui le quitte (retirer une personne ou modifier son rôle met fin à ses sessions ouvertes) et est responsable de ce qui est fait au moyen de ses comptes.</p>
+<p>2.3 Les Administrateurs doivent utiliser un second facteur (une application d'authentification) pour se connecter. Nous pouvons l'exiger d'autres rôles.</p>
+<p>2.4 <strong>Connexion par annuaire.</strong> À la demande du Cabinet, nous pouvons brancher son annuaire d'entreprise (OpenID Connect ou SAML 2.0) et lui permettre de créer et de supprimer des comptes (SCIM 2.0). Le Cabinet est responsable de son annuaire. Les personnes créées de cette manière sont comptées dans la licence comme toute autre personne.</p>
+
+<h3 id="service">3. Le Service</h3>
+<p>3.1 La Plateforme permet au Cabinet de recevoir des demandes d'évaluation (y compris depuis son propre site Web), de planifier des inspections, de recueillir des données et des photographies d'inspection (y compris sans connexion réseau), de remplir le rapport d'évaluation résidentielle AIC0124 en français ou en anglais, de signer et de livrer des rapports, d'émettre des factures, d'encaisser des paiements par carte dans son propre compte Stripe, de suivre la qualité de ses propres rapports et de donner aux prêteurs de son choix accès aux évaluations signées préparées pour eux.</p>
+<p>3.2 <strong>Édition du formulaire.</strong> Chaque nouveau dossier est rattaché à l'édition de l'AIC0124 en vigueur au moment de sa création et la conserve pendant toute sa durée.</p>
+<p>3.3 <strong>Rapports en français.</strong> L'AIC0124 en français qu'utilise la Plateforme est notre propre traduction, et non un texte publié par l'ICE. Lorsque l'ICE fournira sa propre édition française, nous remplacerons la nôtre par celle-ci.</p>
+<p>3.4 <strong>La lettre du Cabinet.</strong> Le Cabinet peut rédiger sa propre lettre de présentation, en français et en anglais; tant qu'il ne l'a pas fait, le texte modèle de la Plateforme est utilisé. Le libellé rédigé par le Cabinet relève de sa responsabilité.</p>
+<p>3.5 <strong>Travail sans connexion.</strong> Les données d'inspection saisies sans connexion demeurent sur l'appareil jusqu'à ce qu'elles parviennent à la Plateforme. Lorsque deux personnes ont modifié le même élément, la Plateforme présente le désaccord pour qu'une personne le règle. La signature, l'horodatage, l'émission d'un rapport définitif, sa livraison et les paiements exigent toujours une connexion. Le Cabinet est responsable des appareils qu'utilisent ses membres.</p>
+<p>3.6 <strong>Vérification publique.</strong> Chaque rapport signé porte un lien et un code menant à une page publique qui confirme le numéro de dossier, l'identité du signataire, la date, les empreintes numériques du document et le fait que la signature est toujours valide. Cette page n'indique ni le client, ni l'adresse, ni la valeur, ni l'objet de l'évaluation.</p>
+
+<h3 id="licences">4. Licences, démonstration gratuite et frais</h3>
+<p>4.1 <strong>Forfaits.</strong> Les licences sont vendues uniquement par nous, par forfait. Un forfait fixe un prix mensuel et un prix annuel, le nombre de personnes incluses et le prix de chaque personne supplémentaire. Les modalités du forfait sont fixées sur la licence du Cabinet au moment de la vente; une modification ultérieure d'un forfait ne modifie pas une licence déjà vendue. Les prix sont en dollars canadiens, taxes de vente applicables en sus, déterminées selon la province du bureau du Cabinet.</p>
+<p>4.2 <strong>La démonstration gratuite.</strong> Lorsque le Cabinet est ouvert avec une démonstration, il dispose de 72 heures, qui commencent la première fois que l'un de ses membres se connecte. Un cabinet n'a droit qu'à une seule démonstration; nous pouvons la refuser à un cabinet dont nous avons des motifs raisonnables de croire qu'il en a déjà bénéficié. Pendant la démonstration, tout peut être essayé et <strong>rien n'a de valeur officielle</strong>&nbsp;: aucun rapport n'est signé, horodaté ni livré, aucune facture n'est émise et aucun paiement n'est consigné ni remboursé. Chaque page d'un rapport produit pendant la démonstration porte la mention «&nbsp;DEMO&nbsp;»; ce rapport ne porte aucune signature, n'a aucune valeur officielle et ne doit être remis à personne à titre d'évaluation; une telle copie ne peut jamais être signée par la suite. Nous avisons les Administrateurs environ un jour avant la fin de la démonstration. À la fin de celle-ci, la première facture est émise et envoyée et, tant qu'elle n'est pas payée, les membres du Cabinet n'ont accès qu'à la page permettant de la payer.</p>
+<p>4.3 <strong>Après une démonstration.</strong> Une fois la première facture payée, un Administrateur choisit, une seule fois, de conserver ce qui a été créé pendant la démonstration ou de repartir à zéro. Repartir à zéro place les dossiers de la démonstration dans la corbeille et supprime les clients et les demandes reçus pendant la démonstration; un dossier visé par une conservation à des fins juridiques demeure où il est.</p>
+<p>4.4 <strong>La première période</strong> commence le jour où la première facture est payée. Une licence vendue sans démonstration est facturée au moment de la vente, payable le jour même, et le Cabinet ne peut rien utiliser avant son paiement.</p>
+<p>4.5 <strong>Renouvellement.</strong> La licence se renouvelle pour un autre mois ou une autre année jusqu'à ce qu'elle prenne fin (article 15). La facture de la période suivante est émise et envoyée 7 jours avant la fin de la période en cours, peut être payée dès lors et est exigible le premier jour de la nouvelle période. Un Administrateur peut enregistrer une carte au moment du paiement; la Plateforme la débite alors une fois à la date d'échéance et, si la carte est refusée, le rappel comporte un lien permettant de payer autrement. Un Administrateur peut mettre fin au paiement automatique en tout temps.</p>
+<p>4.6 <strong>Retard de paiement.</strong> Si une facture de la licence demeure impayée 3 jours après sa date d'échéance, le Cabinet est fermé&nbsp;: ses membres n'ont accès qu'à la page de paiement, à leurs paramètres de sécurité et à la déconnexion. Rien n'est supprimé, et le paiement rouvre immédiatement le Cabinet. Pendant la fermeture, l'accès des prêteurs par l'API et les demandes envoyées par le site Web du Cabinet continuent de fonctionner.</p>
+<p>4.7 <strong>Modification de la licence.</strong> Un Administrateur peut faire passer le Cabinet de la facturation mensuelle à la facturation annuelle, ou l'inverse; une facture en attente de paiement est alors remplacée par une facture selon le nouveau cycle, sinon la modification s'applique à compter de la facture suivante. Les autres modifications du forfait ou du nombre de personnes sont faites par nous à la demande d'un Administrateur. Personne ne peut être ajouté au-delà du nombre de personnes que couvre la licence. Les personnes ajoutées en cours de période paient la partie restante de chaque période déjà facturée, sur la facture suivante. Une réduction du nombre de personnes ou une hausse du prix de base prend effet à compter de la période suivante. Le Cabinet qui compte plus de personnes actives que n'en couvre sa licence les conserve, mais ne peut en ajouter aucune tant qu'il n'est pas revenu sous la limite.</p>
+<p>4.8 <strong>Modification des prix.</strong> Nous pouvons modifier le prix de la licence du Cabinet en donnant un préavis écrit d'au moins 60 jours; le nouveau prix s'applique à compter du premier renouvellement suivant la période de préavis. Le Cabinet qui ne l'accepte pas peut mettre fin à l'entente avant cette date (article 15).</p>
+<p>4.9 <strong>Aucun remboursement</strong>, sauf lorsque les présentes Conditions en prévoient un ou que la loi l'exige. Lorsque les présentes Conditions en prévoient un, nous remboursons les frais payés d'avance pour la partie inutilisée de la période.</p>
+
+<h3 id="professional-responsibility">5. La responsabilité professionnelle demeure celle de l'évaluateur</h3>
+<p>5.1 La Plateforme est un outil. <strong>L'opinion de valeur, l'analyse, les rajustements, la narration et l'attestation sont ceux de l'évaluateur signataire.</strong> Le respect des NUPPEC et des obligations professionnelles de l'évaluateur relève de la responsabilité de l'évaluateur et du Cabinet.</p>
+<p>5.2 La Plateforme préremplit certaines parties du rapport à partir des documents que le Cabinet téléverse (fiches inscrites, rapports du registre foncier, ventes comparables, notes d'inspection) et de services de cartographie. Les valeurs préremplies sont des suggestions&nbsp;: l'évaluateur doit vérifier chaque valeur avant de signer. La Plateforme indique la provenance de chaque valeur pour faciliter cette vérification.</p>
+<p>5.3 <strong>Contrôles.</strong> Des contrôles de conformité automatiques et des champs obligatoires aident l'évaluateur à repérer les omissions, et certains empêchent la signature tant qu'ils ne sont pas résolus. Avant de signer, chaque signataire fait une déclaration d'indépendance pour le dossier, et un conflit déclaré empêche sa signature. Le fait de satisfaire à ces contrôles ne signifie pas qu'un rapport est conforme aux NUPPEC ni qu'il convient à quelque fin que ce soit.</p>
+<p>5.4 <strong>Livraison.</strong> La Plateforme ne permet de livrer un rapport que si l'évaluateur du dossier l'a signé, que la signature est toujours valide et que le rapport est celui qu'il a signé; et, lorsque le Cabinet l'a choisi, seulement une fois la facture payée. Le Cabinet décide de ces paramètres et de l'existence d'une étape de révision avant la signature.</p>
+
+<h3 id="assistant">6. L'assistant et la dictée</h3>
+<p>6.1 Lorsque nous offrons l'assistant, tout Utilisateur de tout cabinet peut s'en servir, et chaque personne décide si elle le fait. Il répond à des questions sur un dossier et, pour les inspecteurs, transforme un bref enregistrement vocal en réponses proposées dans le formulaire d'inspection.</p>
+<p>6.2 <strong>Il propose; il n'enregistre jamais.</strong> Rien de ce qu'il suggère ne modifie un dossier à moins qu'une personne ne le saisisse dans l'écran habituel. Une proposition que le formulaire refuserait n'est pas affichée. Ses réponses peuvent être erronées; la personne qui les utilise en est responsable.</p>
+<p>6.3 <strong>Ce qui est transmis et conservé.</strong> Le modèle est un modèle ouvert que nous exploitons nous-mêmes sur des serveurs que nous louons aux États-Unis; les questions ne sont transmises à aucun autre fournisseur d'intelligence artificielle et ne servent à entraîner aucun modèle. Avant la transmission d'un texte, nous en retirons le nom des personnes connues au dossier et les identifiants personnels courants (adresses électroniques, numéros de téléphone, codes postaux et numéros semblables). Un enregistrement ne peut pas être épuré de cette façon; les inspecteurs ne doivent donc pas y prononcer de noms. L'enregistrement n'est pas conservé. Les conversations ne sont pas stockées&nbsp;: nous conservons seulement qui a utilisé l'assistant, pour quel dossier, le volume de l'échange et le nombre de propositions acceptées.</p>
+
+<h3 id="firm-data">7. Les données du Cabinet</h3>
+<p>7.1 <strong>Propriété.</strong> Entre le Cabinet et nous, le Cabinet est propriétaire des données que lui-même et ses Utilisateurs saisissent ou téléversent (les «&nbsp;Données du Cabinet&nbsp;»). Nous agissons à titre de fournisseur de services du Cabinet.</p>
+<p>7.2 <strong>L'usage que nous en faisons.</strong> Le Cabinet nous permet d'héberger, de traiter, de copier et de transmettre les Données du Cabinet uniquement pour fournir le Service, offrir le soutien que le Cabinet demande, assurer la sécurité de la Plateforme, respecter la loi et produire les statistiques visées au paragraphe 7.4. Notre personnel n'accède aux Données du Cabinet qu'à ces fins.</p>
+<p>7.3 <strong>Les instructions du Cabinet.</strong> Nous traitons les renseignements personnels contenus dans les Données du Cabinet pour le compte de celui-ci, conformément aux présentes Conditions et à la Politique de confidentialité, et faisons appel pour ce faire aux fournisseurs de services énumérés dans la Politique de confidentialité.</p>
+<p>7.4 <strong>Statistiques pour la profession.</strong> Nous pouvons produire des statistiques sur l'exhaustivité et la qualité des rapports à l'échelle de la profession, notamment pour l'Institut canadien des évaluateurs. Elles ne nomment jamais un cabinet, un évaluateur, un client ni un dossier, et aucun chiffre n'est présenté s'il provenait de moins de 5 dossiers, évaluateurs ou cabinets.</p>
+<p>7.5 <strong>Exportation.</strong> Les Administrateurs du Cabinet peuvent exporter ses évaluations en tout temps tant que le Cabinet est ouvert, en format CSV, JSON ou XML. À la demande d'un Administrateur, nous fournissons une archive complète&nbsp;: les fiches d'évaluation, les clients, les factures telles qu'émises et tous les documents et photographies stockés de ses dossiers, avec la liste de son contenu.</p>
+<p>7.6 <strong>Conservation.</strong> Le Cabinet nous donne les instructions suivantes, et nous les appliquons&nbsp;:</p>
+<ul>
+  <li>chaque dossier d'évaluation est conservé pendant <strong>sept ans à compter de son achèvement</strong>, puis devient destructible, sur l'ordre d'une personne; une conservation à des fins juridiques imposée sur un dossier en empêche la destruction jusqu'à sa levée;</li>
+  <li>un dossier supprimé demeure 30 jours dans la corbeille du Cabinet, d'où tout Administrateur peut le restaurer, et peut être détruit par la suite; un dossier achevé, ou un rapport signé remis à un prêteur, n'est jamais détruit par la corbeille, mais seulement à la fin de sa période de conservation;</li>
+  <li>un dossier laissé vide et inactif pendant 30 jours est placé de lui-même dans la corbeille;</li>
+  <li>les factures d'un dossier détruit sont conservées pour la comptabilité du Cabinet;</li>
+  <li>une demande de soumission qui n'a jamais donné lieu à un client est supprimée 12 mois après le dernier contact.</li>
+</ul>
+<p>7.7 <strong>Lieu de stockage des Données du Cabinet.</strong> À ce jour, les Données du Cabinet sont stockées et traitées aux <strong>États-Unis</strong>, par les fournisseurs énumérés dans la Politique de confidentialité; le serveur de l'assistant se trouve également aux États-Unis. Elles peuvent y être accessibles aux tribunaux et aux autorités de ce pays. Nous avons l'intention de transférer l'hébergement de la Plateforme au Canada et en aviserons les Administrateurs au moins 30 jours avant le transfert.</p>
+<p>7.8 <strong>Sauvegardes.</strong> Nous sauvegardons la base de données chaque nuit et conservons les 14 dernières copies nocturnes ainsi que, pendant sept ans, la première copie de chaque mois. <strong>Les fichiers téléversés (rapports, photographies, documents) ne sont pas encore copiés à un second emplacement.</strong> Le Cabinet devrait conserver sa propre copie des rapports qu'il livre.</p>
+
+<h3 id="privacy">8. Protection des renseignements personnels</h3>
+<p>Il incombe au Cabinet de disposer d'un fondement légitime et des consentements nécessaires pour les renseignements personnels qu'il recueille au sujet des clients, emprunteurs, propriétaires et personnes-ressources; d'informer ces personnes, dans son avis de confidentialité, du rôle de la Plateforme; et de répondre à leurs demandes d'accès et de rectification. Nous l'aidons, notamment en produisant un rapport de tous les renseignements détenus au sujet d'une personne. Si le Cabinet relie son site Web pour transmettre des demandes à la Plateforme, les conditions et l'avis de confidentialité de ce site sont ceux du Cabinet. Les deux parties se conforment à la Loi sur la protection des renseignements personnels et les documents électroniques et à toute loi provinciale sur la protection des renseignements personnels qui leur est applicable, y compris celle du Québec.</p>
+
+<h3 id="security">9. Sécurité et atteintes</h3>
+<p>9.1 Nous maintenons les mesures de sécurité décrites dans la Politique de confidentialité.</p>
+<p>9.2 Lorsque nous déclarons une atteinte à la sécurité touchant les Données du Cabinet, les Administrateurs du Cabinet en sont avisés automatiquement, et nous en avisons le Cabinet, l'Institut canadien des évaluateurs et les prêteurs touchés dans les 24 heures suivant la déclaration. Nous collaborons avec le Cabinet aux avis que la loi exige à l'intention du Commissariat à la protection de la vie privée du Canada, de toute autorité provinciale et des personnes concernées.</p>
+<p>9.3 Les Utilisateurs signalent sans délai tout incident de sécurité soupçonné à l'Administrateur de leur Cabinet et à nous, à [courriel de protection des renseignements, à compléter] ou au moyen de la fonction «&nbsp;signaler un problème&nbsp;» de la Plateforme.</p>
+
+<h3 id="user-rules">10. Règles applicables aux Utilisateurs</h3>
+<p>Les Utilisateurs doivent&nbsp;: garder pour eux leur mot de passe et leur second facteur et ne pas partager de compte; utiliser la Plateforme uniquement pour les activités d'évaluation du Cabinet; ne téléverser que des documents et des données que le Cabinet a le droit d'utiliser, y compris les données d'inscription et du registre foncier visées par la licence propre du Cabinet ou de l'Utilisateur auprès de ses fournisseurs; ne pas tenter d'accéder aux données d'un autre cabinet, ni tester la sécurité de la Plateforme sans notre autorisation écrite, ni la surcharger, ni la copier ou en faire l'ingénierie inverse; et ne pas l'utiliser à des fins illégales.</p>
+
+<h3 id="lenders">11. Prêteurs</h3>
+<p>11.1 Les Administrateurs du Cabinet décident quels prêteurs obtiennent l'accès, à quels dossiers des clients du Cabinet et avec quelles autorisations. Un prêteur ne consulte que les dossiers que leur propre évaluateur a signés et qui ont été remis. Le Cabinet peut renouveler ou révoquer l'accès d'un prêteur en tout temps. Avant de donner accès à un prêteur, le Cabinet s'assure que celui-ci accepte la Partie 2.</p>
+<p>11.2 <strong>Le prêteur conserve ce qu'il a reçu.</strong> Comme l'exige l'ICE, un prêteur a un droit perpétuel d'utiliser les données d'évaluation produites pour ses propres dossiers; la révocation de l'accès met fin aux consultations futures, et non à l'utilisation de ce qui a déjà été consulté. Pour la même raison, un rapport signé remis à un prêteur n'est pas détruit par la corbeille.</p>
+
+<h3 id="client-payments">12. Paiements des clients du Cabinet</h3>
+<p>12.1 Le Cabinet encaisse les paiements par carte de ses clients dans <strong>son propre compte Stripe</strong>, qu'il relie à la Plateforme. Le Cabinet est le commerçant et a sa propre entente avec Stripe; nous ne prélevons aucune part de ces paiements. Les données de carte passent directement du payeur à Stripe et ne parviennent jamais à la Plateforme.</p>
+<p>12.2 Les remboursements, y compris partiels, et la radiation du solde que doit encore une évaluation annulée relèvent des décisions du Cabinet. Un paiement par carte est remboursé par l'intermédiaire de Stripe; les autres paiements sont rendus par le Cabinet en dehors de la Plateforme et y sont consignés. Lorsqu'un dossier est annulé sans qu'aucun montant n'ait été payé, ses factures ouvertes sont radiées automatiquement.</p>
+<p>12.3 Le Cabinet est responsable du contenu de ses factures, de ses numéros d'inscription aux fins des taxes et de la remise des taxes qu'il perçoit. La Plateforme n'émet aucune facture comportant des taxes tant que le Cabinet n'a pas saisi son numéro d'inscription.</p>
+
+<h3 id="intellectual-property">13. Propriété intellectuelle</h3>
+<p>13.1 <strong>Le formulaire AIC0124</strong> (sa structure, son contenu et ses clauses) appartient à l'Institut canadien des évaluateurs. Le Cabinet ne reçoit de nous aucun droit sur ce formulaire au-delà de son utilisation dans la Plateforme pour ses propres évaluations, sous réserve des conditions que l'ICE peut fixer à cet égard. Le Cabinet ne peut ni revendre ni redistribuer le formulaire.</p>
+<p>13.2 <strong>La Plateforme</strong> (logiciel, conception, documentation et notre traduction française) nous appartient ou appartient à nos concédants de licence, sous réserve des droits de l'ICE sur le formulaire. Pendant la durée de l'entente, le Cabinet dispose d'un droit non exclusif et non transférable de l'utiliser pour ses propres activités.</p>
+<p>13.3 Le Cabinet nous permet de reproduire son nom, son logo et la signature de ses évaluateurs sur les rapports et documents qu'il produit au moyen de la Plateforme.</p>
+<p>13.4 <strong>Les suggestions</strong> que le Cabinet nous transmet peuvent être utilisées librement par nous.</p>
+<p>13.5 <strong>Données de tiers.</strong> Les documents d'inscription et du registre foncier que le Cabinet téléverse sont utilisés en vertu des licences propres du Cabinet, et il incombe au Cabinet de les utiliser, et de transmettre aux prêteurs des valeurs qui en sont tirées, dans les limites de ces licences.</p>
+
+<h3 id="availability">14. Disponibilité, soutien et modifications du Service</h3>
+<p>14.1 Nous déployons des efforts raisonnables pour que la Plateforme demeure disponible et donnons avis des entretiens planifiés lorsque c'est possible. <strong>Nous ne prenons à ce jour aucun engagement de niveau de service</strong>&nbsp;: la Plateforme fonctionne dans une seule région, sans site de relève.</p>
+<p>14.2 Les demandes de soutien et les suggestions se font depuis la Plateforme.</p>
+<p>14.3 Nous pouvons modifier le Service. Nous ne retirerons pas une fonction sur laquelle le Cabinet compte pour remplir, signer ou livrer des rapports sans un préavis de 60 jours, à moins que la sécurité ou la loi ne l'exige plus tôt.</p>
+
+<h3 id="termination">15. Suspension et résiliation</h3>
+<p>15.1 <strong>Durée.</strong> L'entente commence lorsque le Cabinet accepte les présentes Conditions et se poursuit, période après période, jusqu'à ce qu'elle prenne fin conformément au présent article.</p>
+<p>15.2 <strong>Par le Cabinet.</strong> Un Administrateur peut mettre fin à l'entente en tout temps en nous le demandant, par la Plateforme ou par écrit. Elle prend fin à la fin de la période déjà payée, et la licence n'est pas renouvelée.</p>
+<p>15.3 <strong>Par nous.</strong> Nous pouvons mettre fin à l'entente moyennant un préavis de 60 jours; nous remboursons alors les frais payés d'avance pour la partie inutilisée de la période. Nous pouvons y mettre fin sur avis si le Cabinet commet un manquement important aux présentes Conditions auquel il ne remédie pas dans les 30 jours suivant notre avis, ou si une facture de sa licence demeure impayée 30 jours après sa date d'échéance.</p>
+<p>15.4 <strong>Suspension.</strong> Nous pouvons suspendre un Utilisateur, ou l'ensemble du Cabinet, immédiatement, pour faire cesser une menace à la sécurité, une utilisation illégale ou un manquement grave aux présentes Conditions. Pendant la suspension du Cabinet, aucun de ses membres ne peut se connecter, les sessions ouvertes prennent fin et rien n'est supprimé; nous en indiquons le motif aux Administrateurs et levons la suspension dès que la cause a disparu. La fermeture pour retard de paiement est décrite au paragraphe 4.6.</p>
+<p>15.5 <strong>À la fin de l'entente&nbsp;:</strong></p>
+<ul>
+  <li>le Cabinet est fermé et, pendant 60 jours, à la demande d'un Administrateur, nous fournissons l'archive complète décrite au paragraphe 7.5;</li>
+  <li>au terme de ces 60 jours, nous révoquons l'accès des prêteurs du Cabinet;</li>
+  <li>nous conservons ensuite les Données du Cabinet, fermées à ses Utilisateurs, jusqu'à la fin de la période de conservation de chaque dossier, puis les détruisons, à moins que le Cabinet ne nous demande par écrit de les détruire plus tôt et qu'aucune conservation à des fins juridiques ni aucune loi ne nous oblige à les conserver;</li>
+  <li>les copies contenues dans nos sauvegardes de base de données ne sont jamais restaurées à une autre fin que la récupération de la Plateforme et demeurent protégées par les présentes Conditions tant que ces sauvegardes existent.</li>
+</ul>
+<p>15.6 Les articles 5, 7, 13, 16, 17 et 19 ainsi que les paragraphes 11.2 et 15.5 survivent à la fin de l'entente, de même que tout montant impayé.</p>
+
+<h3 id="liability">16. Garanties et responsabilité</h3>
+<p>16.1 Nous fournissons le Service avec une compétence et un soin raisonnables, tel qu'il est décrit dans les présentes Conditions. Pour le reste, la Plateforme est fournie «&nbsp;telle quelle&nbsp;»&nbsp;: nous ne garantissons pas qu'elle fonctionnera sans interruption ni erreur, ni que les valeurs préremplies, les contrôles ou les réponses de l'assistant sont exacts ou complets.</p>
+<p>16.2 <strong>Nous ne sommes pas responsables de l'évaluation</strong>&nbsp;: l'opinion de valeur, le contenu du rapport ou toute décision qu'un client, un prêteur ou toute autre personne prend en s'y fiant.</p>
+<p>16.3 Aucune des parties n'est responsable des dommages indirects, spéciaux ou consécutifs, ni de la perte de profits ou d'occasions d'affaires. Nous ne sommes pas responsables de la perte de données au-delà de leur restauration à partir des sauvegardes que nous détenons.</p>
+<p>16.4 <strong>Notre responsabilité totale</strong> aux termes des présentes Conditions ou relativement à celles-ci est limitée aux frais que le Cabinet nous a payés au cours des 12 mois précédant l'événement à l'origine de la réclamation, ou à 100 $ CA s'il n'a rien payé.</p>
+<p>16.5 Ces limites ne s'appliquent pas à l'obligation de paiement du Cabinet, aux indemnisations prévues à l'article 17, à la fraude, à la faute lourde ou à l'inconduite délibérée, ni à ce que la loi ne permet pas de limiter.</p>
+
+<h3 id="indemnities">17. Indemnisation</h3>
+<p>17.1 Le Cabinet nous défendra contre toute réclamation d'un tiers découlant des évaluations du Cabinet, de Données du Cabinet qu'il n'avait pas le droit de téléverser ou de communiquer, d'un manquement à ses obligations en matière de protection des renseignements personnels ou de l'accès qu'il donne aux prêteurs, et paiera ce que nous devons payer en raison d'une telle réclamation.</p>
+<p>17.2 Nous défendrons le Cabinet contre toute réclamation selon laquelle la Plateforme porte atteinte à la propriété intellectuelle d'un tiers au Canada, sauf si la réclamation porte sur le formulaire AIC0124, sur des données de tiers ou sur des Données du Cabinet, et paierons ce qu'il doit payer en raison d'une telle réclamation. Nous pourrons alors modifier la Plateforme, obtenir le droit de continuer à l'utiliser ou mettre fin à l'entente et rembourser les frais payés d'avance pour la partie inutilisée de la période.</p>
+<p>17.3 La partie qui demande à être défendue en avise l'autre sans délai, lui laisse la direction de la défense et du règlement, et collabore.</p>
+
+<h3 id="changes">18. Modifications des présentes Conditions</h3>
+<p>18.1 Chaque version des présentes Conditions porte son numéro et sa date d'entrée en vigueur. Nous avisons les Administrateurs par courriel et dans la Plateforme au moins 30 jours avant l'entrée en vigueur d'une nouvelle version, sauf si la modification est exigée par la loi ou si elle se limite à corriger ou à ajouter sans réduire les droits du Cabinet.</p>
+<p>18.2 À compter de sa date d'entrée en vigueur, chaque Utilisateur accepte la nouvelle version à sa connexion suivante, et la Plateforme le consigne. Le Cabinet qui ne l'accepte pas peut mettre fin à l'entente avant cette date et obtenir le remboursement des frais payés d'avance pour la partie inutilisée de la période.</p>
+<p>18.3 Les versions antérieures sont disponibles sur demande.</p>
+
+<h3 id="general">19. Dispositions générales</h3>
+<p>19.1 <strong>Droit applicable et tribunaux.</strong> Les présentes Conditions sont régies par les lois de l'Ontario et les lois fédérales du Canada qui s'y appliquent. Les tribunaux de Toronto (Ontario) ont compétence exclusive, mais chaque partie peut demander une mesure urgente devant tout tribunal.</p>
+<p>19.2 <strong>Langue.</strong> Les présentes Conditions sont publiées en français et en anglais, et les deux versions font également foi. Chaque personne peut les lire et les accepter dans l'une ou l'autre langue. Les parties ont expressément exigé que les présentes Conditions et tous les documents qui s'y rattachent soient rédigés en français et en anglais.</p>
+<p>19.3 <strong>Avis.</strong> Nous transmettons les avis au Cabinet par courriel à ses Administrateurs et à son adresse de facturation. Le Cabinet nous transmet ses avis par écrit au [Adresse du siège, à compléter], avec copie par courriel à [courriel de protection des renseignements, à compléter].</p>
+<p>19.4 <strong>Cession.</strong> Le Cabinet ne peut céder l'entente sans notre consentement, sauf à un successeur de l'ensemble de ses activités qui accepte les présentes Conditions. Nous pouvons la céder à une société de notre groupe ou à un successeur de nos activités, sur avis.</p>
+<p>19.5 <strong>Force majeure.</strong> Aucune des parties n'est responsable d'un retard ou d'un manquement causé par des événements indépendants de sa volonté raisonnable, sauf en ce qui concerne une obligation de paiement.</p>
+<p>19.6 <strong>Autres dispositions.</strong> Les parties sont des entrepreneurs indépendants. Si une disposition est invalide, les autres demeurent en vigueur. Le fait de ne pas exercer un droit n'emporte pas renonciation à ce droit. L'acceptation par voie électronique est valide.</p>
+
+<h2 id="part-2" class="mt-5">Partie 2 &mdash; Addenda relatif à l'API des prêteurs</h2>
+
+<h3 id="lender-parties">L1. Les parties et l'acceptation</h3>
+<p>Le présent Addenda est conclu entre [Dénomination sociale de l&#x27;exploitant, à compléter] («&nbsp;nous&nbsp;», l'«&nbsp;Exploitant&nbsp;»), le cabinet d'évaluation qui donne accès au prêteur (le «&nbsp;Cabinet&nbsp;») et le prêteur (le «&nbsp;Prêteur&nbsp;»). Le Prêteur l'accepte en demandant son premier jeton d'accès au moyen de l'identifiant que lui délivre le Cabinet. Le Cabinet remet le présent Addenda au Prêteur avant de lui délivrer l'identifiant.</p>
+
+<h3 id="lender-access">L2. Accès</h3>
+<p>Le Cabinet délivre au Prêteur un identifiant assorti d'une ou de plusieurs autorisations&nbsp;: les fiches d'évaluation structurées, le rapport signé en PDF et l'exportation historique en bloc (au plus 12 par heure). L'accès est limité aux dossiers dans lesquels une fiche client que le Cabinet a rattachée à l'identifiant est le client ou le destinataire, et seulement une fois que l'évaluateur du dossier l'a signé, que la signature est toujours valide et que le dossier a été remis. Jusqu'à 300 requêtes par minute par identifiant.</p>
+
+<h3 id="lender-data">L3. Ce que reçoit le Prêteur</h3>
+<p>Les fiches comprennent des renseignements personnels&nbsp;: le nom du client, l'adresse de la propriété, sa désignation cadastrale et son numéro au registre foncier, les propriétaires inscrits, ainsi que le nom, le titre et le numéro de membre de l'ICE de l'évaluateur. Le Prêteur est une organisation indépendante, responsable de ce qu'il reçoit en vertu de la Loi sur la protection des renseignements personnels et les documents électroniques et de toute loi provinciale sur la protection des renseignements personnels qui lui est applicable, et il le protège en conséquence.</p>
+
+<h3 id="lender-use">L4. Utilisation</h3>
+<p>Le Prêteur peut extraire, intégrer et utiliser les données d'évaluation produites pour ses propres dossiers, à perpétuité, notamment pour la modélisation interne des risques et les exigences réglementaires telles que la ligne directrice B-20 du BSIF, comme l'exige l'ICE. Il ne peut ni revendre le formulaire AIC0124 ni utiliser l'API pour accéder à des dossiers qui ne sont pas les siens.</p>
+
+<h3 id="lender-credentials">L5. Identifiants</h3>
+<p>Le secret n'est affiché qu'une seule fois. Le Cabinet peut le renouveler, ce qui met immédiatement fin à tous les jetons délivrés avec l'ancien, ou le révoquer en tout temps. Le Prêteur garde le secret en lieu sûr et nous avise, ainsi que le Cabinet, dans les 24 heures s'il a pu être divulgué.</p>
+
+<h3 id="lender-breaches">L6. Personne-ressource en sécurité et atteintes</h3>
+<p>Le Prêteur désigne une personne-ressource en matière de sécurité. Si nous déclarons une atteinte à la sécurité susceptible de toucher ce à quoi son identifiant donne accès, le Prêteur est alerté automatiquement par un message signé envoyé au webhook qu'il a enregistré, le cas échéant, et reçoit un avis dans les 24 heures suivant la déclaration.</p>
+
+<h3 id="lender-testing">L7. Essais</h3>
+<p>Sur demande, nous fournissons un cabinet d'essai distinct, comportant des dossiers fictifs, afin que le Prêteur puisse tester son intégration avant d'utiliser des dossiers réels.</p>
+
+<h3 id="lender-audit">L8. Audit</h3>
+<p>Le Prêteur qui est une institution financière fédérale peut auditer nos contrôles de sécurité, nos processus opérationnels et notre reprise après sinistre sur demande raisonnable&nbsp;: moyennant un préavis écrit de 30 jours, une fois par période de 12 mois et après une atteinte déclarée qui le concerne, pendant les heures ouvrables, à ses frais, sous le sceau de la confidentialité et sans accès aux données d'autres cabinets ou prêteurs. Nous pouvons y répondre au moyen de rapports indépendants lorsqu'ils couvrent ce qui est demandé.</p>
+
+<h3 id="lender-logging">L9. Journalisation</h3>
+<p>Chaque appel à l'API est consigné&nbsp;: le moment, la méthode et le chemin, le résultat, le nombre de fiches transmises et l'adresse réseau. Ce registre est conservé deux ans aux fins d'audit et n'est pas supprimé lorsqu'un identifiant est révoqué.</p>
+
+<h3 id="lender-exit">L10. Sortie</h3>
+<p>Tant que son identifiant est actif, le Prêteur peut exporter en bloc ses données structurées historiques en tout temps, en format JSON, NDJSON, XML ou CSV.</p>
+
+<h3 id="lender-general">L11. Responsabilité et dispositions générales</h3>
+<p>L'API est fournie «&nbsp;telle quelle&nbsp;», sans niveau de service. Notre responsabilité totale envers le Prêteur aux termes du présent Addenda est limitée à 1&nbsp;000&nbsp;$&nbsp;CA, sauf en cas de fraude, de faute lourde ou d'inconduite délibérée, ou pour ce que la loi ne permet pas de limiter. L'article L4 et les obligations du Prêteur relatives aux renseignements personnels survivent à la fin de son accès. Les articles 18 et 19 de la Partie 1 s'appliquent au présent Addenda.</p>

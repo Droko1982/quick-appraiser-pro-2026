@@ -7,6 +7,7 @@
 //   BASE_PATH           /                             (folder the site is served from)
 //   TURNSTILE_SITE_KEY  0x4AAAAAA...                  (public site key)
 //   APP_URL             https://app.example.ca        (the platform)
+//   REDIRECT_HOSTS      www.example.ca,x.pages.dev    (other host names, sent to SITE_URL)
 
 import { readFile, writeFile, mkdir, rm, readdir, copyFile, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -55,6 +56,15 @@ async function loadConfig() {
     }
     if (!/^https?:$/.test(url.protocol) || url.pathname !== '/' || url.search || url.hash) {
       throw new Error(`${name} must be scheme and host only, for example https://www.example.ca (got "${value}")`);
+    }
+  }
+  cfg.redirectHosts = (env.REDIRECT_HOSTS || '')
+    .split(',')
+    .map((h) => h.trim().toLowerCase())
+    .filter(Boolean);
+  for (const host of cfg.redirectHosts) {
+    if (!/^[a-z0-9.-]+$/.test(host) || host === new URL(cfg.siteUrl).hostname) {
+      throw new Error(`REDIRECT_HOSTS: "${host}" is not another host name of the site`);
     }
   }
   cfg.signInUrl = `${cfg.appUrl}${cfg.signInPath}`;
@@ -210,11 +220,23 @@ const PAGES = [
   { key: 'requestAccess', render: pages.requestAccess, form: true },
   { key: 'faq', render: pages.faq },
   { key: 'contact', render: pages.contact, form: true },
-  { key: 'privacy', render: (ctx) => pages.legal(ctx, 'privacy'), noindex: true },
-  { key: 'terms', render: (ctx) => pages.legal(ctx, 'terms'), noindex: true },
+  { key: 'privacy', render: (ctx) => pages.legal(ctx, 'privacy') },
+  { key: 'terms', render: (ctx) => pages.legal(ctx, 'terms') },
 ];
 
-function makeContext(cfg, dicts, manifest) {
+// The legal text, one HTML fragment per document and language, used as is.
+async function loadLegal() {
+  const out = {};
+  for (const doc of ['privacy', 'terms']) {
+    out[doc] = {};
+    for (const lang of LANGS) {
+      out[doc][lang] = (await readFile(path.join(SRC, 'legal', `${doc}.${lang}.html`), 'utf8')).trim();
+    }
+  }
+  return out;
+}
+
+function makeContext(cfg, dicts, manifest, legalText) {
   const base = cfg.basePath;
   const pathFor = (key, lang) => {
     const slug = dicts[lang].slugs[key];
@@ -224,6 +246,7 @@ function makeContext(cfg, dicts, manifest) {
   const shared = {
     cfg,
     dicts,
+    legalText,
     base,
     year: new Date().getFullYear(),
     pathFor,
@@ -307,6 +330,25 @@ ${cfg.basePath}assets/*
 `;
 }
 
+// Cloudflare Pages runs dist/_worker.js in front of the files. It sends the
+// other host names of the site (www, the pages.dev address) to the same page
+// on the main address with a 301, and serves everything else as usual.
+function workerFile(cfg) {
+  return `const MAIN = ${JSON.stringify(new URL(cfg.siteUrl).host)};
+const OTHERS = ${JSON.stringify(cfg.redirectHosts)};
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (OTHERS.includes(url.hostname.toLowerCase())) {
+      return Response.redirect('https://' + MAIN + url.pathname + url.search, 301);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};
+`;
+}
+
 /* ------------------------------------------------------------------ Main */
 
 async function main() {
@@ -319,7 +361,7 @@ async function main() {
 
   const manifest = await buildAssets();
   await copyStatic();
-  const ctxFor = makeContext(cfg, dicts, manifest);
+  const ctxFor = makeContext(cfg, dicts, manifest, await loadLegal());
 
   let count = 0;
   for (const lang of LANGS) {
@@ -342,6 +384,7 @@ async function main() {
   );
   await writeFile(path.join(DIST, '_headers'), headersFile(cfg));
   await writeFile(path.join(DIST, '.nojekyll'), '');
+  if (cfg.redirectHosts.length) await writeFile(path.join(DIST, '_worker.js'), workerFile(cfg));
 
   const size = (await stat(path.join(DIST, 'assets', manifest['css/site.css']))).size;
   console.log(
@@ -349,6 +392,7 @@ async function main() {
       `\n  site:      ${cfg.siteUrl}${cfg.basePath}` +
       `\n  platform:  ${cfg.appUrl}` +
       `\n  turnstile: ${cfg.turnstileSiteKey.startsWith('1x0000') ? 'TEST site key (replace before launch)' : cfg.turnstileSiteKey}` +
+      (cfg.redirectHosts.length ? `\n  redirects: ${cfg.redirectHosts.join(', ')} -> ${new URL(cfg.siteUrl).host}` : '') +
       `\n  css:       ${(size / 1024).toFixed(1)} kB`
   );
 }

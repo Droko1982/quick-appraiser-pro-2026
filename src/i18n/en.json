@@ -403,8 +403,7 @@
 
   "legal": {
     "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Use",
-    "pending": "[LEGAL TEXT PENDING]"
+    "termsTitle": "Terms of Use"
   },
 
   "notFound": {
@@ -440,7 +439,8 @@
     },
     "provincePrompt": "Province or territory",
     "noscript": "This form needs JavaScript. If it is turned off in your browser, please write to {email}.",
-    "consent": "I agree to be contacted about QuickAppraiser and accept the {privacy}.",
+    "consent": "I agree to be contacted about QuickAppraiser and accept the {terms} and the {privacy}.",
+    "termsLink": "Terms of Use",
     "consentLink": "Privacy Policy",
     "newTab": "opens in a new tab",
     "verificationLabel": "Verification",

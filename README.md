@@ -102,7 +102,7 @@ only key allowed to be empty. "(at launch)" in the Features copy
 | `appUrl` | The platform. "Sign in" goes to `appUrl` + `signInPath`, the form posts to `appUrl` + `intakePath`. |
 | `contactEmail` | Shown on the Contact page and in error messages. |
 | `turnstileSiteKey` | The Turnstile **site** key (public). |
-| `termsVersion` | Sent with each request as `terms_version`: the version of the Terms and Privacy text on the site (`1.0`). |
+| `termsVersion` | Sent with each request as `terms_version`: the version of the legal text on the site (`1.1`: Privacy Policy 1.1, Terms 1.0). |
 
 The build also reads these environment variables, which win over the file.
 This is the easiest way to set them on Cloudflare Pages:

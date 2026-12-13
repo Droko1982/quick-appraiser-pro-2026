@@ -113,7 +113,7 @@ This is the easiest way to set them on Cloudflare Pages:
 | `BASE_PATH` | `/` |
 | `TURNSTILE_SITE_KEY` | `0x4AAAAAAA…` |
 | `APP_URL` | `https://app.quickappraiser.ca` (when the platform gets its own domain) |
-| `REDIRECT_HOSTS` | `www.quickappraisercanada.com,quickappraiser.pages.dev`: other host names of the site, sent with a 301 to the same page on `SITE_URL` (Cloudflare Pages only) |
+| `REDIRECT_HOSTS` | `quickappraiser.pages.dev`: other host names of the site, sent with a 301 to the same page on `SITE_URL` (Cloudflare Pages only) |
 
 The Content-Security-Policy is generated from `appUrl`, so a new platform
 address is allowed automatically.
@@ -129,18 +129,20 @@ Replace it with the real key before launch (see below).
 The site itself is on Cloudflare Pages since 20 November 2026:
 
 - Project `quickappraiser`, first address `https://quickappraiser.pages.dev`.
-- Main address: `https://quickappraisercanada.com`, a custom domain of the
-  project. `www.quickappraisercanada.com` and `quickappraiser.pages.dev` go
-  to the same page on it with a 301 (`REDIRECT_HOSTS`, see above).
+- Main address: `https://www.quickappraisercanada.com`, the only custom
+  domain of the project. The domain's DNS is at Namecheap: a CNAME `www` to
+  `quickappraiser.pages.dev`, and a URL redirect from the address without
+  `www`. `quickappraiser.pages.dev` goes to the same page on the main
+  address with a 301 (`REDIRECT_HOSTS`, see above).
 - Turnstile widget "QuickAppraiser website", site key
-  `0x4AAAAAAGKmTyskjkA4kMYR`, for the three host names above. Its secret
+  `0x4AAAAAAGKmTyskjkA4kMYR`, for `www.quickappraisercanada.com`. Its secret
   key is in the Cloudflare dashboard under **Turnstile**.
 - It is uploaded from a computer, so a push to `main` does not publish it.
   To publish again, in PowerShell:
 
 ```powershell
-$env:SITE_URL='https://quickappraisercanada.com'; $env:BASE_PATH='/'; $env:TURNSTILE_SITE_KEY='0x4AAAAAAGKmTyskjkA4kMYR'
-$env:REDIRECT_HOSTS='www.quickappraisercanada.com,quickappraiser.pages.dev'
+$env:SITE_URL='https://www.quickappraisercanada.com'; $env:BASE_PATH='/'; $env:TURNSTILE_SITE_KEY='0x4AAAAAAGKmTyskjkA4kMYR'
+$env:REDIRECT_HOSTS='quickappraiser.pages.dev'
 node scripts/build.mjs; node scripts/check.mjs
 npx wrangler pages deploy dist --project-name quickappraiser --branch main --no-bundle
 ```

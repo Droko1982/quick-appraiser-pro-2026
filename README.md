@@ -66,7 +66,7 @@ Other things you may want to change:
 - **Titles and descriptions for search engines**: `meta.pages`.
 - **FAQ**: `faq.items`. **Features**: `features.groups`.
 - **Pricing**: `pricing`. The figures are written as they are shown
-  (`CAD 2,990`, `2 990 $`), once per plan and period.
+  (`CAD 3,990`, `3 990 $`), once per plan and period.
 - **Province names**: `form.provinces`. The codes (AB, BC…) are what the
   platform receives and must not change.
 

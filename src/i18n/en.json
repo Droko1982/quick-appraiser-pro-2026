@@ -290,23 +290,23 @@
         "id": "solo",
         "name": "Solo",
         "audience": "For one appraiser",
-        "monthly": "CAD 99",
-        "yearly": "CAD 990",
+        "monthly": "CAD 129",
+        "yearly": "CAD 1,290",
         "included": "Includes 1 person",
         "extraLabel": "Each extra person:",
-        "extraMonthly": "CAD 69",
-        "extraYearly": "CAD 690"
+        "extraMonthly": "CAD 99",
+        "extraYearly": "CAD 990"
       },
       {
         "id": "team",
         "name": "Team",
         "audience": "For a firm",
-        "monthly": "CAD 299",
-        "yearly": "CAD 2,990",
+        "monthly": "CAD 399",
+        "yearly": "CAD 3,990",
         "included": "Includes 4 people",
         "extraLabel": "Each extra person:",
-        "extraMonthly": "CAD 39",
-        "extraYearly": "CAD 390"
+        "extraMonthly": "CAD 79",
+        "extraYearly": "CAD 790"
       }
     ],
     "allFeatures": "Every feature is in both plans. Only the price and the people included change.",

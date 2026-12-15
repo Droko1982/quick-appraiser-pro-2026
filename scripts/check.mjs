@@ -160,7 +160,7 @@ for (const file of htmlFiles) {
 
   // Copy rules. The Terms and the Privacy Policy are the platform's own
   // text, published word for word, so the rules do not apply to them.
-  if (/class="container container-narrow legal"/.test(text)) continue;
+  if (/<article class="legal">/.test(text)) continue;
   const copy = visibleText(text) + ' ' + [...text.matchAll(/\s(?:content|alt|aria-label|title)="([^"]*)"/g)].map((m) => m[1]).join(' ');
   for (const [re, what] of FORBIDDEN) {
     const hit = copy.match(re);

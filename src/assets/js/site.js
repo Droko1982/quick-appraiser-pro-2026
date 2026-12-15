@@ -81,28 +81,46 @@
     box.setAttribute('tabindex', '0');
   });
 
-  // Features page: highlight the group being read.
-  var jumpLinks = doc.querySelectorAll('.feature-jump a');
-  if (jumpLinks.length && 'IntersectionObserver' in window) {
+  // Legal pages: a print button (hidden without JavaScript).
+  doc.querySelectorAll('[data-print]').forEach(function (button) {
+    button.hidden = false;
+    button.addEventListener('click', function () {
+      window.print();
+    });
+  });
+
+  // Highlight, in a list of in-page links, the part being read: the feature
+  // groups, and the contents of the Terms and the Privacy Policy.
+  function trackReading(links) {
+    if (!links.length || !('IntersectionObserver' in window)) return;
     var byId = {};
-    jumpLinks.forEach(function (link) {
-      byId[link.getAttribute('href').slice(1)] = link;
+    var targets = [];
+    links.forEach(function (link) {
+      var id = link.getAttribute('href').slice(1);
+      var target = id && doc.getElementById(id);
+      if (!target) return;
+      byId[id] = link;
+      targets.push(target);
     });
     var observer = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
           if (!entry.isIntersecting) return;
-          jumpLinks.forEach(function (link) {
+          var active = byId[entry.target.id];
+          if (!active) return;
+          links.forEach(function (link) {
             link.removeAttribute('aria-current');
           });
-          var active = byId[entry.target.id];
-          if (active) active.setAttribute('aria-current', 'true');
+          active.setAttribute('aria-current', 'true');
         });
       },
-      { rootMargin: '-30% 0px -60% 0px' }
+      { rootMargin: '-20% 0px -70% 0px' }
     );
-    doc.querySelectorAll('.feature-group').forEach(function (section) {
-      observer.observe(section);
+    targets.forEach(function (target) {
+      observer.observe(target);
     });
   }
+
+  trackReading(doc.querySelectorAll('.feature-jump a'));
+  trackReading(doc.querySelectorAll('.legal-toc a[href^="#"]'));
 })();

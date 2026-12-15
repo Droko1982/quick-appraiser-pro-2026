@@ -112,7 +112,8 @@ export function headAssets(ctx) {
 <link rel="stylesheet" href="${ctx.asset('css/site.css')}">
 <link rel="icon" href="${ctx.base}favicon.ico" sizes="32x32">
 <link rel="icon" href="${ctx.base}icon-192.png" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="${ctx.base}apple-touch-icon.png">`;
+<link rel="apple-touch-icon" href="${ctx.base}apple-touch-icon.png">
+<link rel="manifest" href="${ctx.base}site.webmanifest">`;
 }
 
 function seo(ctx, page) {
@@ -128,7 +129,7 @@ function seo(ctx, page) {
 <link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${ctx.base}">`;
   return html`<title>${meta.title}</title>
 <meta name="description" content="${meta.description}">
-${page.noindex ? raw('<meta name="robots" content="noindex">') : ''}
+<meta name="robots" content="${page.noindex ? 'noindex' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
 ${alternates}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${t.meta.siteName}">
@@ -147,32 +148,133 @@ ${alternates}
 <meta name="twitter:image" content="${ogImage}">`;
 }
 
-function structuredData(ctx) {
-  const { cfg, t } = ctx;
+// "CAD 3,990" -> "3990.00": the English figures are the reference.
+function amount(text) {
+  const digits = String(text).replace(/[^0-9.]/g, '');
+  return Number(digits).toFixed(2);
+}
+
+function plainText(text) {
+  return String(text).replace(/\{[a-z]+\}/gi, '').replace(/\s+/g, ' ').trim();
+}
+
+// Schema.org data for search engines, on every page: who publishes the site,
+// the page itself and where it sits, and on some pages what it describes
+// (the software and its plans, the questions and answers).
+function structuredData(ctx, page) {
+  const { cfg, t, dicts } = ctx;
   const home = `${cfg.siteUrl}${ctx.base}`;
-  const data = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${home}#organization`,
-        name: 'QuickAppraiser',
-        url: home,
-        logo: `${home}icon-512.png`,
+  const url = ctx.abs(page.key, ctx.lang);
+  const meta = t.meta.pages[page.key];
+  const org = { '@id': `${home}#organization` };
+  const provinces = Object.values(t.form.provinces).map((name) => ({ '@type': 'AdministrativeArea', name }));
+
+  const graph = [
+    {
+      '@type': 'Organization',
+      '@id': org['@id'],
+      name: 'QuickAppraiser',
+      url: home,
+      logo: `${home}icon-512.png`,
+      email: cfg.contactEmail,
+      areaServed: { '@type': 'Country', name: 'Canada' },
+      knowsLanguage: ['en-CA', 'fr-CA'],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
         email: cfg.contactEmail,
-        areaServed: { '@type': 'Country', name: 'Canada' },
+        areaServed: 'CA',
+        availableLanguage: ['English', 'French'],
       },
-      {
-        '@type': 'WebSite',
-        '@id': `${home}#website`,
-        name: 'QuickAppraiser',
-        url: ctx.abs('home', ctx.lang),
-        inLanguage: t.hreflang,
-        publisher: { '@id': `${home}#organization` },
-      },
-    ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${home}#website`,
+      name: 'QuickAppraiser',
+      url: home,
+      inLanguage: ['en-CA', 'fr-CA'],
+      publisher: org,
+    },
+  ];
+
+  const webPage = {
+    '@type': page.key === 'contact' ? 'ContactPage' : 'WebPage',
+    '@id': `${url}#webpage`,
+    url,
+    name: meta.title,
+    description: meta.description,
+    inLanguage: t.hreflang,
+    isPartOf: { '@id': `${home}#website` },
+    publisher: org,
   };
-  return html`<script type="application/ld+json">${jsonForScript(data)}</script>`;
+  graph.push(webPage);
+
+  if (page.key !== 'home') {
+    webPage.breadcrumb = { '@id': `${url}#breadcrumb` };
+    graph.push({
+      '@type': 'BreadcrumbList',
+      '@id': `${url}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.meta.homeLabel, item: ctx.abs('home', ctx.lang) },
+        { '@type': 'ListItem', position: 2, name: meta.title.split(' · ')[0], item: url },
+      ],
+    });
+  }
+
+  if (['home', 'features', 'pricing'].includes(page.key)) {
+    const p = t.pricing;
+    const en = dicts.en.pricing;
+    const offers = p.plans.flatMap((plan, i) => [
+      ['monthly', 'P1M', 'MON', en.plans[i].monthly, p.monthly],
+      ['yearly', 'P1Y', 'ANN', en.plans[i].yearly, p.yearly],
+    ].map(([, duration, unit, figure, label]) => ({
+      '@type': 'Offer',
+      name: `${plan.name} · ${label}`,
+      description: `${plan.audience}. ${plan.included}.`,
+      price: amount(figure),
+      priceCurrency: 'CAD',
+      priceSpecification: {
+        '@type': 'UnitPriceSpecification',
+        price: amount(figure),
+        priceCurrency: 'CAD',
+        billingDuration: duration,
+        unitCode: unit,
+        valueAddedTaxIncluded: false,
+      },
+      eligibleRegion: { '@type': 'Country', name: 'Canada' },
+      url: `${ctx.abs('pricing', ctx.lang)}#${plan.id}`,
+    })));
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': `${home}#software`,
+      name: 'QuickAppraiser',
+      url: ctx.abs('home', ctx.lang),
+      description: t.meta.pages.home.description,
+      applicationCategory: 'BusinessApplication',
+      applicationSubCategory: ctx.lang === 'fr' ? 'Logiciel d’évaluation résidentielle' : 'Residential appraisal software',
+      operatingSystem: 'Web',
+      inLanguage: ['en-CA', 'fr-CA'],
+      areaServed: [{ '@type': 'Country', name: 'Canada' }, ...provinces],
+      featureList: t.features.groups.map((g) => g.title),
+      publisher: org,
+      offers,
+    });
+    webPage.about = { '@id': `${home}#software` };
+  }
+
+  if (page.key === 'faq') {
+    webPage['@type'] = ['WebPage', 'FAQPage'];
+    webPage.mainEntity = t.faq.items
+      .map((item) => ({ q: item.q, a: item.ref ? t.pricing[item.ref] : item.a }))
+      .filter((item) => item.a)
+      .map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: plainText(item.a.replace('{pricing}', t.faq.pricingLink)) },
+      }));
+  }
+
+  return html`<script type="application/ld+json">${jsonForScript({ '@context': 'https://schema.org', '@graph': graph })}</script>`;
 }
 
 export function layout(ctx, page) {
@@ -187,7 +289,7 @@ export function layout(ctx, page) {
 ${headCommon(ctx)}
 ${seo(ctx, page)}
 ${headAssets(ctx)}
-${page.key === 'home' ? structuredData(ctx) : ''}
+${structuredData(ctx, page)}
 ${scripts}
 </head>
 <body class="page-${page.key}">

@@ -7,8 +7,8 @@ function eyebrow(text) {
   return html`<p class="eyebrow">${text}</p>`;
 }
 
-function pageHero(ctx, { eyebrow: eb, title, lead, narrow = false }) {
-  return html`<section class="page-hero${narrow ? ' page-hero-narrow' : ''}">
+function pageHero(ctx, { eyebrow: eb, title, lead, narrow = false, centered = false }) {
+  return html`<section class="page-hero${narrow ? ' page-hero-narrow' : ''}${centered ? ' page-hero-centered' : ''}">
   <div class="container">
     ${eb ? eyebrow(eb) : ''}
     <h1>${title}</h1>
@@ -125,6 +125,8 @@ export function home(ctx) {
   </div>
 </section>
 
+${canadaSection(ctx)}
+
 <section class="section pricing-teaser" aria-labelledby="pricing-teaser-title">
   <div class="container">
     <div class="teaser-panel">
@@ -148,6 +150,32 @@ export function home(ctx) {
 </section>
 
 ${ctaBand(ctx, { title: h.ctaTitle, body: h.ctaBody, button: h.ctaButton })}`;
+}
+
+// Every province and territory, by name in the page's language. Ontario
+// carries the documents that are read automatically there today.
+function canadaSection(ctx) {
+  const { t, lang } = ctx;
+  const c = t.home.canada;
+  const provinces = Object.entries(t.form.provinces).sort((a, b) => a[1].localeCompare(b[1], lang));
+  return html`<section class="section canada" aria-labelledby="canada-title">
+  <div class="container canada-inner">
+    <div class="canada-copy">
+      ${eyebrow(c.eyebrow)}
+      <h2 id="canada-title">${c.title}</h2>
+      <p>${c.body}</p>
+      <p class="canada-note">${icon('map', 'icon')}<span>${c.ontarioNote}</span></p>
+    </div>
+    <ul class="province-list" aria-label="${c.listLabel}">
+      ${provinces.map(
+        ([code, name]) => html`<li class="province${code === 'ON' ? ' is-featured' : ''}">
+        <span class="province-code" aria-hidden="true">${code}</span>
+        <span class="province-name">${name}${code === 'ON' ? html`<span class="province-tag">${c.ontarioTag}</span>` : ''}</span>
+      </li>`
+      )}
+    </ul>
+  </div>
+</section>`;
 }
 
 /* ------------------------------------------------------------ Features */
@@ -292,7 +320,7 @@ function price(amount, per, period) {
 export function pricing(ctx) {
   const { t } = ctx;
   const p = t.pricing;
-  return html`${pageHero(ctx, { eyebrow: p.eyebrow, title: p.title, lead: p.lead })}
+  return html`${pageHero(ctx, { eyebrow: p.eyebrow, title: p.title, lead: p.lead, centered: true })}
 <section class="section section-tight">
   <div class="container pricing">
     <fieldset class="billing">
@@ -308,7 +336,8 @@ export function pricing(ctx) {
 
     <ul class="plan-grid">
       ${p.plans.map(
-        (plan) => html`<li class="plan-card" id="${plan.id}">
+        (plan, i) => html`<li class="plan-card${i === p.plans.length - 1 ? ' is-featured' : ''}" id="${plan.id}">
+        ${i === p.plans.length - 1 ? html`<p class="plan-badge">${p.badge}</p>` : ''}
         <h2 class="plan-name">${plan.name}</h2>
         <p class="plan-audience">${plan.audience}</p>
         <p class="plan-price">${price(plan.monthly, p.perMonth, 'monthly')}${price(plan.yearly, p.perYear, 'yearly')}</p>
@@ -316,7 +345,7 @@ export function pricing(ctx) {
           <li>${icon('tick', 'icon')}<span>${plan.included}</span></li>
           <li>${icon('tick', 'icon')}<span>${plan.extraLabel} ${price(plan.extraMonthly, p.perMonth, 'monthly')}${price(plan.extraYearly, p.perYear, 'yearly')}</span></li>
         </ul>
-        <a class="btn btn-primary btn-block" href="${ctx.href('requestAccess')}">${p.ctaButton}${icon('arrow', 'icon btn-icon')}</a>
+        <a class="btn ${i === p.plans.length - 1 ? 'btn-primary' : 'btn-secondary'} btn-block" href="${ctx.href('requestAccess')}">${p.ctaButton}${icon('arrow', 'icon btn-icon')}</a>
       </li>`
       )}
     </ul>
@@ -344,14 +373,54 @@ ${ctaBand(ctx, { title: p.ctaTitle, body: p.ctaBody, button: p.ctaButton })}`;
 /* --------------------------------------------------------------- Legal */
 
 // The Terms and the Privacy Policy are the platform's own text, word for
-// word: the files in src/legal/ go into the page as they are.
+// word: the files in src/legal/ go into the page as they are. Only their
+// parts are placed: the version lines in the page header, the table of
+// contents beside the text on wide screens.
+function splitLegal(source) {
+  const nav = source.match(/<nav\b[\s\S]*?<\/nav>/);
+  if (!nav) return { intro: '', toc: '', body: source };
+  return {
+    intro: source.slice(0, nav.index).trim(),
+    toc: nav[0],
+    body: source.slice(nav.index + nav[0].length).trim(),
+  };
+}
+
 export function legal(ctx, which) {
   const { t } = ctx;
-  const title = which === 'privacy' ? t.legal.privacyTitle : t.legal.termsTitle;
-  return html`${pageHero(ctx, { title, narrow: true })}
-<section class="section section-tight">
-  <div class="container container-narrow legal">
-${raw(ctx.legalText[which][ctx.lang])}
+  const l = t.legal;
+  const title = which === 'privacy' ? l.privacyTitle : l.termsTitle;
+  const lead = which === 'privacy' ? l.privacyLead : l.termsLead;
+  const other = which === 'privacy' ? 'terms' : 'privacy';
+  const otherTitle = other === 'privacy' ? l.privacyTitle : l.termsTitle;
+  const doc = splitLegal(ctx.legalText[which][ctx.lang]);
+  return html`<div class="read-progress" aria-hidden="true"></div>
+<section class="page-hero page-hero-legal">
+  <div class="container">
+    <h1>${title}</h1>
+    <p class="lead">${lead}</p>
+    <div class="legal-intro">${raw(doc.intro)}</div>
+    <div class="legal-actions">
+      <a class="text-link" href="${ctx.href(other)}">${l.related}: ${otherTitle}${icon('arrow', 'icon')}</a>
+      <button class="btn btn-secondary btn-sm" type="button" data-print hidden>${icon('doc', 'icon btn-icon')}${l.print}</button>
+    </div>
+  </div>
+</section>
+<section class="section section-tight legal-section">
+  <div class="container legal-layout">
+    <aside class="legal-toc">${raw(doc.toc)}</aside>
+    <div class="legal-main">
+      <article class="legal">
+${raw(doc.body)}
+      </article>
+      <div class="legal-end">
+        <div>
+          <h2>${l.questions}</h2>
+          <p>${l.questionsBody} ${mailLink(ctx)}</p>
+        </div>
+        <a class="text-link" href="#main">${l.backToTop}</a>
+      </div>
+    </div>
   </div>
 </section>`;
 }

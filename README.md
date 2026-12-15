@@ -68,7 +68,14 @@ Other things you may want to change:
 - **Pricing**: `pricing`. The figures are written as they are shown
   (`CAD 3,990`, `3 990 $`), once per plan and period.
 - **Province names**: `form.provinces`. The codes (AB, BC…) are what the
-  platform receives and must not change.
+  platform receives and must not change. The home page lists them too, under
+  "Across Canada" (`home.canada`).
+- **Pricing badge**: `pricing.badge` sits on the last plan (Team). "Best value
+  from 4 people" holds while 4 people on Solo cost more than Team: check it
+  when the prices change.
+- **Legal pages**: `legal` holds the line under each title and the words
+  around the document (contents, print, questions). The documents themselves
+  are in `src/legal/` (see below).
 
 After editing, run the build and check again.
 
@@ -90,6 +97,33 @@ On launch day, set `pricing.paymentsNotice` to `""` in both translation
 files: the notice next to the plans and its FAQ question disappear. It is the
 only key allowed to be empty. "(at launch)" in the Features copy
 (`features.groups`, Billing, Card payments) is separate.
+
+## Search engines
+
+Every page has its own title and description (`meta.pages`), written with
+the words firms search for ("appraisal software", "logiciel d’évaluation",
+AIC0124, Canada), plus:
+
+- canonical and `hreflang` links between English and French, Open Graph and
+  `robots` meta tags;
+- Schema.org data (JSON-LD) on every page: the organization, the site, the
+  page and its breadcrumb; the software with its four prices in CAD on Home,
+  Features and Pricing; the questions and answers on the FAQ;
+- `sitemap.xml` with both languages and the date of the build,
+  `robots.txt`, and `site.webmanifest` (name and icons for phones).
+
+After publishing, add the site to Google Search Console and Bing Webmaster
+Tools (verification with a DNS TXT record at Namecheap) and submit
+`https://www.quickappraisercanada.com/sitemap.xml` in both.
+
+## Movement
+
+All in CSS, no library. Pages fade into each other (View Transitions), the
+first screen comes in line by line, sections appear as the page scrolls, the
+product illustration moves gently, FAQ answers open smoothly and the legal
+pages show a reading bar. Browsers without these features show the page
+still, and visitors who ask their system for less motion get no movement
+at all (`prefers-reduced-motion`).
 
 ## Settings and keys
 
@@ -120,11 +154,18 @@ address is allowed automatically.
 
 ### Current values
 
-The repository is set up for the preview on GitHub Pages
-(`https://droko1982.github.io/quick-appraiser-pro-2026/`) with Cloudflare's
-**test** Turnstile key `1x00000000000000000000AA`. The test key always passes
-and shows a "for testing only" notice; the platform will refuse its tokens.
-Replace it with the real key before launch (see below).
+`site.config.json` holds the values of the real site
+(`https://www.quickappraisercanada.com`, `basePath` `/`, the real Turnstile
+site key). There is no second public copy: the GitHub Pages preview was
+switched off on 15 December 2026, so search engines see one site only. To try
+something without publishing it, upload it to a preview branch of the same
+Cloudflare project (`--branch revision-x` gives
+`https://revision-x.quickappraiser.pages.dev`, which search engines are told
+not to index; Turnstile does not work there).
+
+Cloudflare's **test** Turnstile key `1x00000000000000000000AA` always passes
+and shows a "for testing only" notice; the platform refuses its tokens. The
+check only allows it on `localhost`.
 
 The site itself is on Cloudflare Pages since 20 November 2026:
 
@@ -209,7 +250,6 @@ exact address is registered there, every request is refused and visitors see
 "The form is not available right now". Register the **origin** — scheme and
 host, no path, no trailing slash:
 
-- preview: `https://droko1982.github.io`
 - Cloudflare Pages: `https://<project>.pages.dev`
 - own domain: `https://www.quickappraiser.ca` (and the bare domain if it serves
   the site too)
@@ -249,6 +289,11 @@ Replace a file with one of the same name and size, then build.
 The Terms and the Privacy Policy are the platform's own text, published word
 for word. Each is one HTML fragment per language in `src/legal/`:
 `terms.en.html`, `terms.fr.html`, `privacy.en.html`, `privacy.fr.html`.
+
+The page places the parts of a fragment without changing a word: the lines
+before its `<nav>` (version, date) go under the title, the `<nav>` (the
+contents) goes beside the text on wide screens, where it marks the section
+being read, and the rest is the document.
 
 To publish a new version, replace the file and build. Do not edit the wording
 here: it has to match what the platform shows. If the version changes, change

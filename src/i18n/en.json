@@ -18,39 +18,40 @@
 
   "meta": {
     "siteName": "QuickAppraiser",
+    "homeLabel": "Home",
     "ogImageAlt": "QuickAppraiser logo and name",
     "pages": {
       "home": {
-        "title": "QuickAppraiser · Your appraisals, from the order to the invoice",
-        "description": "The platform for residential appraisal firms in Canada: orders, inspections on the phone, the AIC0124 report, signing and billing in one place."
+        "title": "Appraisal Software for Canadian Firms · QuickAppraiser",
+        "description": "Residential appraisal software for firms across Canada: orders, phone inspections that work offline, the AIC0124 report in English or French, signing and billing."
       },
       "features": {
-        "title": "Features · QuickAppraiser",
+        "title": "Features · AIC0124, Inspections and Billing · QuickAppraiser",
         "description": "Orders and clients, scheduling and inspection, the AIC0124 report, rule checks and signing, billing with provincial tax, team security and a lender API."
       },
       "pricing": {
-        "title": "Pricing · QuickAppraiser",
-        "description": "Two plans, Solo and Team, billed by the month or by the year in Canadian dollars. Both include every feature. Try QuickAppraiser free for 72 hours."
+        "title": "Pricing · Solo and Team Plans in CAD · QuickAppraiser",
+        "description": "Solo from CAD 129 a month for one appraiser, Team from CAD 399 a month for a firm. Every feature in both plans, and a free 72-hour demo."
       },
       "requestAccess": {
-        "title": "Request access · QuickAppraiser",
-        "description": "Tell us about your appraisal firm and request access to QuickAppraiser. We contact you within 1 to 5 business days."
+        "title": "Request Access for Your Appraisal Firm · QuickAppraiser",
+        "description": "Tell us about your appraisal firm, wherever it is in Canada, and request access to QuickAppraiser. We contact you within 1 to 5 business days."
       },
       "faq": {
         "title": "Frequently asked questions · QuickAppraiser",
-        "description": "Provinces covered, the AIC0124 form, working on a phone without signal, importing files from another platform, data access and onboarding."
+        "description": "Provinces covered, the AIC0124 form, phone inspections without signal, importing files, who sees your data, onboarding, pricing and the free demo."
       },
       "contact": {
-        "title": "Contact · QuickAppraiser",
+        "title": "Contact · QuickAppraiser Appraisal Software",
         "description": "Write to the QuickAppraiser team at quickappraisalpro@gmail.com, or request access for your appraisal firm."
       },
       "privacy": {
         "title": "Privacy Policy · QuickAppraiser",
-        "description": "QuickAppraiser Privacy Policy."
+        "description": "How QuickAppraiser collects, uses, keeps and protects personal information, the choices you have, and how to reach our Privacy Officer."
       },
       "terms": {
         "title": "Terms of Use · QuickAppraiser",
-        "description": "QuickAppraiser Terms of Use."
+        "description": "The terms between QuickAppraiser and the appraisal firms that use it: accounts, licences and the free demo, the firm’s data, security, lenders and liability."
       },
       "notFound": {
         "title": "Page not found · QuickAppraiser",
@@ -112,8 +113,8 @@
   },
 
   "home": {
-    "eyebrow": "For residential appraisal firms in Canada",
-    "titleLead": "The platform to run your firm’s appraisals,",
+    "eyebrow": "Residential appraisal, across Canada",
+    "titleLead": "Appraisal software for Canadian firms,",
     "titleEnd": "from the order to the invoice",
     "subtitle": "Orders, inspections, the AIC0124 report, signing and billing in one place. For firm owners, managers and the appraisers who work with them.",
     "ctaPrimary": "Request access",
@@ -171,6 +172,15 @@
     "overviewEyebrow": "Features",
     "overviewTitle": "Everything the file needs",
     "overviewLink": "See all features",
+
+    "canada": {
+      "eyebrow": "Across Canada",
+      "title": "For firms in every province and territory",
+      "body": "Complete the AIC0124 wherever you work, in English or in French. Each invoice carries the tax of the property’s province or territory.",
+      "ontarioNote": "In Ontario, GeoWarehouse and MLS documents are also read automatically.",
+      "ontarioTag": "GeoWarehouse · MLS",
+      "listLabel": "Provinces and territories"
+    },
 
     "ctaTitle": "Tell us about your firm",
     "ctaBody": "Send a request and we will contact you within 1 to 5 business days.",
@@ -285,6 +295,7 @@
     "yearlyNote": "Yearly: about two months free",
     "perMonth": "/ month",
     "perYear": "/ year",
+    "badge": "Best value from 4 people",
     "plans": [
       {
         "id": "solo",
@@ -403,7 +414,14 @@
 
   "legal": {
     "privacyTitle": "Privacy Policy",
-    "termsTitle": "Terms of Use"
+    "termsTitle": "Terms of Use",
+    "termsLead": "The agreement between QuickAppraiser and the appraisal firms that use the platform.",
+    "privacyLead": "How we collect, use, keep and protect personal information, and the choices you have.",
+    "related": "Also read",
+    "questions": "Questions about this document?",
+    "questionsBody": "Write to us at",
+    "backToTop": "Back to top",
+    "print": "Print"
   },
 
   "notFound": {
@@ -414,7 +432,7 @@
   },
 
   "root": {
-    "title": "QuickAppraiser",
+    "title": "Appraisal software for Canadian firms",
     "choose": "Continue in English"
   },
 

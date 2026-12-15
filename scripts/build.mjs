@@ -280,12 +280,13 @@ async function writePage(relPath, content) {
 
 function sitemap(cfg, ctxFor) {
   const ctx = ctxFor('en');
+  const lastmod = new Date().toISOString().slice(0, 10);
   const urls = PAGES.filter((p) => !p.noindex).flatMap((p) =>
     LANGS.map((lang) => {
       const alts = LANGS.map(
         (l) => `    <xhtml:link rel="alternate" hreflang="${ctx.dicts[l].hreflang}" href="${ctx.absFor(p.key, l)}"/>`
       ).join('\n');
-      return `  <url>\n    <loc>${ctx.absFor(p.key, lang)}</loc>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${cfg.basePath}"/>\n  </url>`;
+      return `  <url>\n    <loc>${ctx.absFor(p.key, lang)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alts}\n    <xhtml:link rel="alternate" hreflang="x-default" href="${cfg.siteUrl}${cfg.basePath}"/>\n  </url>`;
     })
   );
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -293,6 +294,29 @@ function sitemap(cfg, ctxFor) {
 ${urls.join('\n')}
 </urlset>
 `;
+}
+
+// Lets phones add the site to the home screen with its name and icon.
+function webManifest(cfg, dicts) {
+  return JSON.stringify(
+    {
+      name: 'QuickAppraiser',
+      short_name: 'QuickAppraiser',
+      description: dicts.en.meta.pages.home.description,
+      lang: 'en-CA',
+      start_url: cfg.basePath,
+      scope: cfg.basePath,
+      display: 'browser',
+      background_color: '#0b1322',
+      theme_color: '#0f2038',
+      icons: [
+        { src: `${cfg.basePath}icon-192.png`, sizes: '192x192', type: 'image/png' },
+        { src: `${cfg.basePath}icon-512.png`, sizes: '512x512', type: 'image/png' },
+      ],
+    },
+    null,
+    2
+  );
 }
 
 function headersFile(cfg) {
@@ -383,6 +407,7 @@ async function main() {
     `User-agent: *\nAllow: /\n\nSitemap: ${cfg.siteUrl}${cfg.basePath}sitemap.xml\n`
   );
   await writeFile(path.join(DIST, '_headers'), headersFile(cfg));
+  await writeFile(path.join(DIST, 'site.webmanifest'), webManifest(cfg, dicts));
   await writeFile(path.join(DIST, '.nojekyll'), '');
   if (cfg.redirectHosts.length) await writeFile(path.join(DIST, '_worker.js'), workerFile(cfg));
 

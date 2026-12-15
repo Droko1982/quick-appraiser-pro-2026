@@ -23,7 +23,7 @@ export function rootPage(ctx) {
 <html lang="en" data-base="${ctx.base}">
 <head>
 ${headCommon(ctx)}
-<title>QuickAppraiser</title>
+<title>QuickAppraiser · ${en.root.title} · ${fr.root.title}</title>
 <meta name="description" content="${en.meta.pages.home.description}">
 <link rel="alternate" hreflang="${en.hreflang}" href="${ctx.absFor('home', 'en')}">
 <link rel="alternate" hreflang="${fr.hreflang}" href="${ctx.absFor('home', 'fr')}">

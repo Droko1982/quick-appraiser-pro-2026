@@ -18,39 +18,40 @@
 
   "meta": {
     "siteName": "QuickAppraiser",
+    "homeLabel": "Accueil",
     "ogImageAlt": "Logo et nom de QuickAppraiser",
     "pages": {
       "home": {
-        "title": "QuickAppraiser · Vos évaluations, du mandat à la facture",
-        "description": "La plateforme des firmes d’évaluation résidentielle au Canada : mandats, inspections sur téléphone, rapport AIC0124, signature et facturation au même endroit."
+        "title": "Logiciel d’évaluation pour firmes canadiennes · QuickAppraiser",
+        "description": "Logiciel d’évaluation résidentielle pour les firmes au Canada : mandats, inspections sur téléphone sans réseau, rapport AIC0124 en français ou en anglais, signature et facturation."
       },
       "features": {
-        "title": "Fonctionnalités · QuickAppraiser",
+        "title": "Fonctionnalités · AIC0124, inspections et facturation · QuickAppraiser",
         "description": "Mandats et clients, planification et inspection, rapport AIC0124, vérification selon les règles et signature, facturation avec la taxe provinciale, sécurité et API pour les prêteurs."
       },
       "pricing": {
-        "title": "Tarifs · QuickAppraiser",
-        "description": "Deux forfaits, Solo et Équipe, facturés au mois ou à l’année en dollars canadiens. Les deux comprennent toutes les fonctionnalités. Essayez QuickAppraiser gratuitement pendant 72 heures."
+        "title": "Tarifs · Forfaits Solo et Équipe en dollars canadiens · QuickAppraiser",
+        "description": "Solo à partir de 129 $ par mois pour un évaluateur, Équipe à partir de 399 $ par mois pour une firme. Toutes les fonctionnalités, et une démo gratuite de 72 heures."
       },
       "requestAccess": {
-        "title": "Demander l’accès · QuickAppraiser",
-        "description": "Présentez votre firme d’évaluation et demandez l’accès à QuickAppraiser. Nous communiquons avec vous d’ici 1 à 5 jours ouvrables."
+        "title": "Demander l’accès pour votre firme d’évaluation · QuickAppraiser",
+        "description": "Présentez votre firme d’évaluation, où qu’elle soit au Canada, et demandez l’accès à QuickAppraiser. Nous communiquons avec vous d’ici 1 à 5 jours ouvrables."
       },
       "faq": {
         "title": "Questions fréquentes · QuickAppraiser",
-        "description": "Provinces couvertes, formulaire AIC0124, travail sur téléphone sans réseau, importation de dossiers d’une autre plateforme, accès aux données et mise en route."
+        "description": "Provinces couvertes, formulaire AIC0124, inspections sur téléphone sans réseau, importation de dossiers, accès aux données, mise en route, tarifs et démo gratuite."
       },
       "contact": {
-        "title": "Nous joindre · QuickAppraiser",
+        "title": "Nous joindre · Logiciel d’évaluation QuickAppraiser",
         "description": "Écrivez à l’équipe QuickAppraiser à quickappraisalpro@gmail.com ou demandez l’accès pour votre firme d’évaluation."
       },
       "privacy": {
         "title": "Politique de confidentialité · QuickAppraiser",
-        "description": "Politique de confidentialité de QuickAppraiser."
+        "description": "Comment QuickAppraiser recueille, utilise, conserve et protège les renseignements personnels, vos choix, et comment joindre notre responsable de la protection des renseignements personnels."
       },
       "terms": {
         "title": "Conditions d’utilisation · QuickAppraiser",
-        "description": "Conditions d’utilisation de QuickAppraiser."
+        "description": "Les conditions entre QuickAppraiser et les firmes d’évaluation qui l’utilisent : comptes, licences et démo gratuite, données de la firme, sécurité, prêteurs et responsabilité."
       },
       "notFound": {
         "title": "Page introuvable · QuickAppraiser",
@@ -112,8 +113,8 @@
   },
 
   "home": {
-    "eyebrow": "Pour les firmes d’évaluation résidentielle au Canada",
-    "titleLead": "La plateforme pour gérer les évaluations de votre firme,",
+    "eyebrow": "Évaluation résidentielle, partout au Canada",
+    "titleLead": "Le logiciel d’évaluation des firmes canadiennes,",
     "titleEnd": "du mandat à la facture",
     "subtitle": "Mandats, inspections, rapport AIC0124, signature et facturation au même endroit. Pour les propriétaires et gestionnaires de firmes, et pour les évaluateurs qui y travaillent.",
     "ctaPrimary": "Demander l’accès",
@@ -171,6 +172,15 @@
     "overviewEyebrow": "Fonctionnalités",
     "overviewTitle": "Tout ce dont le dossier a besoin",
     "overviewLink": "Voir toutes les fonctionnalités",
+
+    "canada": {
+      "eyebrow": "Partout au Canada",
+      "title": "Pour les firmes de toutes les provinces et de tous les territoires",
+      "body": "Remplissez le formulaire AIC0124 où que vous travailliez, en français ou en anglais. Chaque facture applique la taxe de la province ou du territoire de la propriété.",
+      "ontarioNote": "En Ontario, les documents GeoWarehouse et MLS sont aussi lus automatiquement.",
+      "ontarioTag": "GeoWarehouse · MLS",
+      "listLabel": "Provinces et territoires"
+    },
 
     "ctaTitle": "Parlez-nous de votre firme",
     "ctaBody": "Envoyez une demande et nous communiquerons avec vous d’ici 1 à 5 jours ouvrables.",
@@ -285,6 +295,7 @@
     "yearlyNote": "Annuel : environ deux mois gratuits",
     "perMonth": "/ mois",
     "perYear": "/ an",
+    "badge": "Plus avantageux dès 4 personnes",
     "plans": [
       {
         "id": "solo",
@@ -403,7 +414,14 @@
 
   "legal": {
     "privacyTitle": "Politique de confidentialité",
-    "termsTitle": "Conditions d’utilisation"
+    "termsTitle": "Conditions d’utilisation",
+    "termsLead": "L’entente entre QuickAppraiser et les firmes d’évaluation qui utilisent la plateforme.",
+    "privacyLead": "Comment nous recueillons, utilisons, conservons et protégeons les renseignements personnels, et les choix qui s’offrent à vous.",
+    "related": "À lire aussi",
+    "questions": "Une question sur ce document?",
+    "questionsBody": "Écrivez-nous à",
+    "backToTop": "Retour en haut",
+    "print": "Imprimer"
   },
 
   "notFound": {
@@ -414,7 +432,7 @@
   },
 
   "root": {
-    "title": "QuickAppraiser",
+    "title": "Logiciel d’évaluation pour firmes canadiennes",
     "choose": "Continuer en français"
   },
 

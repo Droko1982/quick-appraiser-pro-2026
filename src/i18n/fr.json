@@ -84,6 +84,9 @@
     "tagline": "La plateforme des firmes d’évaluation résidentielle au Canada, du mandat à la facture.",
     "colPlatform": "Plateforme",
     "colCompany": "QuickAppraiser",
+    "legalLabel": "Mentions légales",
+    "privacyFull": "Politique de confidentialité",
+    "termsFull": "Conditions d’utilisation",
     "privacy": "Confidentialité",
     "terms": "Conditions",
     "contact": "Nous joindre",
@@ -93,23 +96,6 @@
     "faq": "FAQ",
     "requestAccess": "Demander l’accès",
     "langLabel": "Langue"
-  },
-
-  "mock": {
-    "file": "Dossier 26-0142",
-    "type": "Résidentiel · Achat",
-    "address": "27 Birch Hollow Lane, Ottawa ON",
-    "status": "En révision",
-    "steps": [
-      { "title": "Mandat reçu", "detail": "Depuis votre site Web" },
-      { "title": "Inspection", "detail": "jeu. 10 h · 32 photos" },
-      { "title": "AIC0124", "detail": "Rempli à partir du dossier" },
-      { "title": "Signature et facture", "detail": "TVH 13 %" }
-    ],
-    "phoneStatus": "Hors ligne",
-    "phoneTitle": "Inspection",
-    "phoneRows": ["Extérieur", "Cuisine", "Sous-sol"],
-    "phoneNote": "Enregistré sur ce téléphone. Synchronisé au retour du signal."
   },
 
   "home": {

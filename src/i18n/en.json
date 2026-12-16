@@ -84,6 +84,9 @@
     "tagline": "The platform for residential appraisal firms in Canada, from the order to the invoice.",
     "colPlatform": "Platform",
     "colCompany": "QuickAppraiser",
+    "legalLabel": "Legal",
+    "privacyFull": "Privacy Policy",
+    "termsFull": "Terms of Use",
     "privacy": "Privacy",
     "terms": "Terms",
     "contact": "Contact",
@@ -93,23 +96,6 @@
     "faq": "FAQ",
     "requestAccess": "Request access",
     "langLabel": "Language"
-  },
-
-  "mock": {
-    "file": "File 26-0142",
-    "type": "Residential · Purchase",
-    "address": "27 Birch Hollow Lane, Ottawa ON",
-    "status": "In review",
-    "steps": [
-      { "title": "Order received", "detail": "From your website" },
-      { "title": "Inspection", "detail": "Thu 10:00 · 32 photos" },
-      { "title": "AIC0124", "detail": "Filled in from the file" },
-      { "title": "Sign and invoice", "detail": "HST 13%" }
-    ],
-    "phoneStatus": "Offline",
-    "phoneTitle": "Inspection",
-    "phoneRows": ["Exterior", "Kitchen", "Basement"],
-    "phoneNote": "Saved on this phone. Syncs when the signal is back."
   },
 
   "home": {

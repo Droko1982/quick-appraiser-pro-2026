@@ -90,6 +90,10 @@ function footer(ctx) {
   </div>
   <div class="container footer-bottom">
     <p>© <span data-year>${ctx.year}</span> QuickAppraiser</p>
+    <nav class="footer-legal" aria-label="${t.footer.legalLabel}">
+      <a href="${ctx.href('privacy')}">${t.footer.privacyFull}</a>
+      <a href="${ctx.href('terms')}">${t.footer.termsFull}</a>
+    </nav>
     ${langSwitch(ctx, 'lang-switch-footer')}
   </div>
 </footer>`;

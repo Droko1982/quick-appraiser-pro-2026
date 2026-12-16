@@ -119,8 +119,7 @@ Tools (verification with a DNS TXT record at Namecheap) and submit
 ## Movement
 
 All in CSS, no library. Pages fade into each other (View Transitions), the
-first screen comes in line by line, sections appear as the page scrolls, the
-product illustration moves gently, FAQ answers open smoothly and the legal
+first screen comes in line by line, sections appear as the page scrolls, FAQ answers open smoothly and the legal
 pages show a reading bar. Browsers without these features show the page
 still, and visitors who ask their system for less motion get no movement
 at all (`prefers-reduced-motion`).

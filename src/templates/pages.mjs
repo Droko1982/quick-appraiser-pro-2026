@@ -1,6 +1,5 @@
 import { html, raw, fill } from './html.mjs';
 import { icon } from './icons.mjs';
-import { heroMock } from './mock.mjs';
 import { requestForm } from './form.mjs';
 
 function eyebrow(text) {
@@ -62,7 +61,6 @@ export function home(ctx) {
         ${h.facts.map((fact) => html`<li>${icon('tick', 'icon')}${fact}</li>`)}
       </ul>
     </div>
-    <div class="hero-visual">${heroMock(ctx)}</div>
   </div>
 </section>
 
